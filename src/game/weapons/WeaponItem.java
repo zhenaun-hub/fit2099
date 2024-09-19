@@ -28,7 +28,7 @@ public abstract class WeaponItem extends Item implements Weapon {
     private int hitRate;
     private final String verb;
     private float damageMultiplier;
-    private int strengthRequired;
+
 
     /**
      * Constructor.
@@ -39,13 +39,13 @@ public abstract class WeaponItem extends Item implements Weapon {
      * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
      * @param hitRate     the probability/chance to hit the target.
      */
-    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthRequired) {
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate) {
         super(name, displayChar, true);
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
-        this.strengthRequired = strengthRequired;
+
     }
 
     /**
@@ -66,42 +66,12 @@ public abstract class WeaponItem extends Item implements Weapon {
             return attacker + " misses " + target + ".";
         }
 
-        target.hurt(Math.round(damage * damageMultiplier));
+        int finalDamage = Math.round(damage * damageMultiplier);
 
-        return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+        target.hurt(finalDamage);
+
+        return String.format("%s %s %s for %d damage", attacker, verb, target, finalDamage);
     }
 
-    /**
-     * Returns the action to pick up the weapon if the actor has the required strength and capability.
-     *
-     * @param actor the actor attempting to pick up the weapon
-     * @return a PickUpAction if the actor meets the requirements, null otherwise
-     */
-    @Override
-    public PickUpAction getPickUpAction(Actor actor) {
-        if (actor.hasCapability(Ability.CAN_WIELD_WEAPON) && actor.getAttribute(PlayerStats.STRENGTH) >= strengthRequired ) {
-            return new PickUpAction(this);
-        } else {
-            return null;
-        }
-    }
 
-    /**
-     * Returns the list of actions allowed with this weapon.
-     *
-     * If the actor has the required capability, an attack action is added to the list.
-     *
-     * @param otherActor the actor holding or interacting with the weapon
-     * @param location the location of the weapon
-     * @return the list of allowable actions for this weapon
-     */
-    @Override
-    public ActionList allowableActions(Actor otherActor, Location location) {
-        ActionList actions = new ActionList();
-        if (otherActor.hasCapability(Ability.CAN_WIELD_WEAPON)) {
-            String direction = location.toString();
-            actions.add(new AttackAction(otherActor, direction, this));
-        }
-        return actions;
-    }
 }

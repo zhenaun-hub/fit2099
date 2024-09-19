@@ -29,7 +29,7 @@ public class ExplosionEffect{
      * Triggers an explosion effect at a central location.
      *
      * The explosion causes collateral damage to all actors in the surrounding area
-     * and burns the ground if it is registered as burnable with the {@link BurnManager}.
+     * and burns the ground if it is registered as burnable with the {@link }.
      *
      * @param center the center of the explosion, surrounding locations will be affected
      */
