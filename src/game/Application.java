@@ -1,12 +1,23 @@
 package game;
 
-import java.util.Arrays;
-import java.util.List;
-
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.Player;
+import game.actors.enemies.FurnaceGolem;
+import game.items.FlaskOfHealing;
+import game.items.FlaskOfRejuvenation;
+import game.items.ShadowtreeFragment;
+import game.positions.Dirt;
+import game.positions.Floor;
+import game.positions.Puddle;
+import game.positions.Wall;
+import game.weapons.GreatKnife;
+import game.weapons.ShortSword;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The main class to start the game.
@@ -49,10 +60,19 @@ public class Application {
             }
         }
 
-        Player player = new Player("Tarnished", '@', 150);
+        Player player = new Player("Tarnished", '@', 150,100,5);
         world.addPlayer(player, gameMap.at(7, 4));
 
-        gameMap.at(42, 4).addActor(new FurnaceGolem());
+        gameMap.at(6,5).addItem(new FlaskOfHealing());
+        gameMap.at(8,5).addItem(new FlaskOfRejuvenation());
+
+        gameMap.at(15,  8).addItem(new ShadowtreeFragment());
+        gameMap.at(20,  3).addItem(new ShadowtreeFragment());
+        gameMap.at(2,  5).addItem(new ShadowtreeFragment());
+
+        gameMap.at(6, 8).addItem(new ShortSword());
+        gameMap.at(8, 8).addItem(new GreatKnife());
+        gameMap.at(42, 4).addActor(new FurnaceGolem(player));
 
         world.run();
     }

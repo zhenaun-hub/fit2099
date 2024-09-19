@@ -1,4 +1,4 @@
-package game;
+package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -11,6 +11,8 @@ import edu.monash.fit2099.engine.weapons.Weapon;
  * an intrinsic weapon or a weapon item.
  * Otherwise, the execute method will throw an error.
  * @author Adrian Kristanto
+ *
+ *
  */
 public class AttackAction extends Action {
 
