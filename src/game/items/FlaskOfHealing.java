@@ -1,6 +1,8 @@
 package game.items;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import game.actions.ConsumeAction;
 
 /**
  * Class representing a Flask of Healing, which heals the actor when consumed.
@@ -11,15 +13,12 @@ import edu.monash.fit2099.engine.actors.Actor;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public class FlaskOfHealing extends Flask implements Consumable {
+public class FlaskOfHealing extends Flask {
     /**
      * Amount of hit points healed by the flask.
      */
     private final int healAmount = 150;
 
-    private int charges = 5;
-
-    private String name;
 
     /**
      * Constructor to create a Flask of Healing.
@@ -41,13 +40,7 @@ public class FlaskOfHealing extends Flask implements Consumable {
         return "Flask of Healing is consumed by " + actor + ". " + actor + " is healed.";
     }
 
-    @Override
-    public String consume(Actor actor) {
-        if (charges > 0) {
-            charges--;
-            return applyEffect(actor);
-        } else {
-            return this.name + " is empty.";
-        }
-    }
+
+
+
 }

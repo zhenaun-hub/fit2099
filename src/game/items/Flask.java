@@ -18,9 +18,14 @@ import game.actions.ConsumeAction;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public abstract class Flask extends Item  {
+public abstract class Flask extends Item implements Consumable  {
 
     private String name;
+    /**
+     * The number of charges the flask has.
+     * Use -1 to represent infinite charges
+     */
+    protected int charges;
 
     /**
      * Constructor.
@@ -31,10 +36,35 @@ public abstract class Flask extends Item  {
      */
     public Flask(String name, char displayChar, int charges) {
         super( name,displayChar, true);
-        this.name = name;
         this.charges = charges;
     }
 
+    /**
+     * Checks if the flask has charges left.
+     *
+     * @return true if charges are greater than zero or infinite, false otherwise.
+     */
+    protected boolean hasCharges() {
+        return charges > 0 || isInfinite();
+    }
+
+    /**
+     * Checks if the flask has infinite charges.
+     *
+     * @return true if charges are -1, indicating infinite charges.
+     */
+    protected boolean isInfinite() {
+        return charges == -1;
+    }
+
+    /**
+     * Decrements the charges if they are finite.
+     */
+    protected void decrementCharges() {
+        if (!isInfinite()) {
+            charges--;
+        }
+    }
 
     /**
      * Consumes a charge from the flask, applying its effect to the actor if charges are available.
@@ -43,15 +73,16 @@ public abstract class Flask extends Item  {
      * @param actor The actor consuming the flask.
      * @return A string describing the outcome of consuming the flask, either the applied effect or an empty message.
      */
-//    @Override
-//    public String consume(Actor actor) {
-//        if (charges > 0) {
-//            charges --;
-//            return applyEffect(actor);
-//        } else {
-//            return name + " is empty.";
-//        }
-//    }
+    @Override
+    public String consume(Actor actor) {
+        if (hasCharges()) {
+            String result = applyEffect(actor);
+            decrementCharges();
+            return result;
+        } else {
+            return this + " is empty.";
+        }
+    }
 
     /**
      * Abstract method that defines the effect of consuming the flask.
