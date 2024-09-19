@@ -18,7 +18,7 @@ import java.util.List;
  * @version 1.0
  */
 
-public class ExplosionEffect extends AttackEffect{
+public class ExplosionEffect{
 
     private static final int SHOCKWAVE_DAMAGE = 50;
 
