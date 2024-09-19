@@ -5,6 +5,7 @@ import game.actors.Targetable;
 import game.actors.behaviours.AttackBehaviour;
 import game.actors.behaviours.FollowBehaviour;
 import game.actors.behaviours.WanderBehaviour;
+import game.weapons.ExplosionEffect;
 import game.weapons.StompAttack;
 
 /**
@@ -28,7 +29,16 @@ public class FurnaceGolem extends Enemy{
         this.addBehaviour(2,new FollowBehaviour(target));
         this.addBehaviour(999, new WanderBehaviour());
         this.addCapability(Status.FIRE_RESISTANT);
-        this.setIntrinsicWeapon(new StompAttack());
+        // Create a StompAttack
+        StompAttack stompAttack = new StompAttack();
+
+        // Attach the ExplosionEffect to the StompAttack
+        stompAttack.addAttackEffect(new ExplosionEffect());
+
+        // Set the intrinsic weapon
+        this.setIntrinsicWeapon(stompAttack);
+
+
 
     }
 

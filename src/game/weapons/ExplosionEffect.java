@@ -2,11 +2,13 @@ package game.weapons;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.positions.BurningGround;
 import game.positions.Surface;
 
 import java.util.List;
+import java.util.Random;
 
 
 /**
@@ -21,9 +23,23 @@ import java.util.List;
  * @version 1.0
  */
 
-public class ExplosionEffect{
+public class ExplosionEffect implements AttackEffect{
 
     private static final int SHOCKWAVE_DAMAGE = 50;
+    private static final int EXPLOSION_CHANCE = 99; // 10% chance
+
+    @Override
+    public void applyEffect(Actor attacker, Actor target, GameMap map) {
+        Random random = new Random();
+
+        if (random.nextInt(100) < EXPLOSION_CHANCE) {
+            String result = attacker + "'s attack results in a shockwave in the surrounding areas!";
+            System.out.println(result);
+
+            // Trigger explosion effect at attacker's location
+            triggerExplosionEffect(map.locationOf(attacker));
+        }
+    }
 
     /**
      * Triggers an explosion effect at a central location.
@@ -49,9 +65,6 @@ public class ExplosionEffect{
             if (loc.getGround().hasCapability(Surface.BURNABLE)) {
                 loc.setGround(new BurningGround(loc.getGround(),5));
             }
-
         }
-
-        System.out.println("Furnace Golem's stomp attack results in shockwave in the surrounding areas.");
     }
 }
