@@ -11,17 +11,17 @@ import edu.monash.fit2099.engine.positions.Location;
  *
  * Created by:
  * @author Riordan D. Alfredo
- * Modified by:
+ * Modified by: James Lay
  * @version 2.0
  */
-public class Wall extends Ground implements Burnable {
+public class Wall extends Ground {
     /**
      * Constructor for the Wall class.
      * Registers the Wall ground as burnable within the BurnManager.
      */
     public Wall() {
         super('#', "Wall");
-        BurnManager.registerBurnable("Wall", this);  // Register with BurnManager
+        this.addCapability(Surface.BURNABLE);
     }
 
     /**
@@ -33,15 +33,5 @@ public class Wall extends Ground implements Burnable {
     @Override
     public boolean canActorEnter(Actor actor) {
         return false;
-    }
-
-    /**
-     * Burns the wall at the specified location, replacing it with BurningGround for 5 turns.
-     *
-     * @param location the location where the burn effect occurs
-     */
-    @Override
-    public void burn(Location location) {
-        location.setGround(new BurningGround(this,5));  // Burn walls but retain other properties
     }
 }

@@ -3,7 +3,8 @@ package game.weapons;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-import game.positions.BurnManager;
+import game.positions.BurningGround;
+import game.positions.Surface;
 
 import java.util.List;
 
@@ -15,6 +16,8 @@ import java.util.List;
  *
  * Created by:
  * @author Zhen Aun Lim
+ * Modified by:
+ * @author James Lay
  * @version 1.0
  */
 
@@ -43,8 +46,9 @@ public class ExplosionEffect{
                 System.out.println(actor + " takes " + SHOCKWAVE_DAMAGE + " collateral damage from explosion.");
             }
 
-            //Trigger burn if ground is registered with BurnManager
-            BurnManager.triggerBurn(loc);
+            if (loc.getGround().hasCapability(Surface.BURNABLE)) {
+                loc.setGround(new BurningGround(loc.getGround(),5));
+            }
 
         }
 

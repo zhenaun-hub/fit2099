@@ -14,16 +14,17 @@ import game.actors.Status;
  * @author Riordan D. Alfredo
  * Modified by:
  * @author Zhen Aun Lim
+ * @author James Lay
  * @version 2.0
  */
-public class Floor extends Ground implements Burnable {
+public class Floor extends Ground {
     /**
      * Constructor for the Floor class.
      * Registers the Floor ground as burnable within the BurnManager.
      */
     public Floor() {
         super('_', "Floor");
-        BurnManager.registerBurnable("Floor", this);  // Register with BurnManager
+        this.addCapability(Surface.BURNABLE);
     }
 
     /**
@@ -38,15 +39,5 @@ public class Floor extends Ground implements Burnable {
         if (actor.hasCapability(Status.HOSTILE_TO_PLAYER)) {
             return false;
         } else return true;
-    }
-
-    /**
-     * Burns the Floor at the specified location, replacing it with BurningGround for 5 turns.
-     *
-     * @param location the location where the burn effect occurs
-     */
-    @Override
-    public void burn(Location location) {
-        location.setGround(new BurningGround(this, 5));  // Burn walls but retain other properties
     }
 }

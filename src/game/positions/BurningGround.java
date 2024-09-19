@@ -11,6 +11,8 @@ import game.actors.Status;
  *
  * Created by:
  * @author Zhen Aun Lim
+ * Modified by;
+ * @author James Lay
  * @version 1.0
  */
 public class BurningGround extends Ground {
@@ -30,7 +32,7 @@ public class BurningGround extends Ground {
     public BurningGround(Ground originalGround, int turnsLeft) {
         super('w',"Burning Ground");
         this.originalGround = originalGround;
-        this.turnsLeft = 6;
+        this.turnsLeft = turnsLeft;
     }
 
 
