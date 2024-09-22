@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.actors.enemies.FurnaceGolem;
+import game.actors.enemies.Scarab;
 import game.items.FlaskOfHealing;
 import game.items.FlaskOfRejuvenation;
 import game.items.ShadowtreeFragment;
@@ -73,6 +74,7 @@ public class Application {
         gameMap.at(6, 8).addItem(new ShortSword());
         gameMap.at(8, 8).addItem(new GreatKnife());
         gameMap.at(42, 4).addActor(new FurnaceGolem(player));
+        gameMap.at(10, 6).addActor(new Scarab());
 
         world.run();
     }
