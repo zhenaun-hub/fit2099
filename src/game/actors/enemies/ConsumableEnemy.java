@@ -8,7 +8,7 @@ import game.actions.ConsumeAction;
 import game.actors.Status;
 import game.items.Consumable;
 
-public class ConsumableEnemy extends Enemy implements Consumable {
+public abstract class ConsumableEnemy extends Enemy implements Consumable {
     /**
      * Constructor for an enemy with name, display character, and hit points.
      *
@@ -27,11 +27,14 @@ public class ConsumableEnemy extends Enemy implements Consumable {
             actions.add(new AttackAction(this, direction));
         }
         actions.add(new ConsumeAction(this));
+        map.removeActor(this);
         return actions;
     }
 
+    abstract String applyEffect(Actor actor);
+
     @Override
     public String consume(Actor actor) {
-        return "";
+        return applyEffect(actor);
     }
 }
