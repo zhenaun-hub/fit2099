@@ -9,7 +9,7 @@ package game.weapons;
 public class ShortSword extends WeaponItem {
     /**
      * Constructor for the Short Sword.
-     *
+     * <p>
      * The Short Sword deals 100 damage, has a hit rate of 75%, and requires a minimum of 10 strength to wield.
      */
     public ShortSword() {
