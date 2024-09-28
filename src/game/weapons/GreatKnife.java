@@ -7,6 +7,8 @@ import game.weapons.weaponarts.WeaponArt;
  * Created by:
  * @author Zhen Aun Lim
  * @version 1.0
+ * Modified by:
+ * @author iama0001
  */
 public class GreatKnife extends WeaponItem {
     /**
@@ -26,8 +28,7 @@ public class GreatKnife extends WeaponItem {
      *
      * @param weaponArt the weapon art that the Great Knife has
      */
-
     public GreatKnife(WeaponArt weaponArt) {
-        super("Great Knife", '†', 75, "slashes", 60, 5, 1.0f, weaponArt);
+        super("Great Knife", '†', 75, "slashes", 60, 5, weaponArt);
     }
 }
