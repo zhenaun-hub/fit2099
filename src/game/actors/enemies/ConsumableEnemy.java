@@ -27,7 +27,6 @@ public abstract class ConsumableEnemy extends Enemy implements Consumable {
             actions.add(new AttackAction(this, direction));
         }
         actions.add(new ConsumeAction(this));
-        map.removeActor(this);
         return actions;
     }
 
