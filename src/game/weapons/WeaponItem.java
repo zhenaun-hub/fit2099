@@ -88,19 +88,22 @@ public abstract class WeaponItem extends Item implements Weapon {
         String result = "";
 
         if (!(rand.nextInt(100) < this.hitRate)) {
-            // Activate weapon art if the weapon has one
+            result = attacker + " misses " + target + ".";
+
             if (weaponArt != null) {
-                result = weaponArt.applyEffect(attacker, target);
+                result += "\n" + weaponArt.applyEffect(attacker, target, map);
             }
-            return attacker + " misses " + target + "." + "\n" + result ;
+            return result;
         }
 
         target.hurt(Math.round(damage * damageMultiplier));
+        result = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
         if (weaponArt != null) {
-            result = weaponArt.applyEffect(attacker, target);
+            result += "\n" + weaponArt.applyEffect(attacker, target, map);
         }
-        return String.format("%s %s %s for %d damage", attacker, verb, target, damage) + "\n" + result;
+
+        return result;
     }
 
     /**
