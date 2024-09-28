@@ -59,15 +59,14 @@ public abstract class WeaponItem extends Item implements Weapon {
      * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
      * @param hitRate     the probability/chance to hit the target.
      * @param strengthRequired the strength required to wield the weapon
-     * @param damageMultiplier the multiplier for the weapon's damage
      * @param weaponArt the weapon art that the weapon has
      */
-    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthRequired, float damageMultiplier, WeaponArt weaponArt) {
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthRequired, WeaponArt weaponArt) {
         super(name, displayChar, true);
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
-        this.damageMultiplier = damageMultiplier;
+        this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
         this.strengthRequired = strengthRequired;
         this.weaponArt = weaponArt;
     }
