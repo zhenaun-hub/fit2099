@@ -15,6 +15,8 @@ import game.positions.Puddle;
 import game.positions.Wall;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
+import game.weapons.weaponarts.LifeSteal;
+import game.weapons.weaponarts.QuickStep;
 
 import java.util.Arrays;
 import java.util.List;
@@ -24,7 +26,7 @@ import java.util.List;
  * Created by:
  * @author Adrian Kristanto
  * Modified by:
- *
+ * @author iama0001
  */
 public class Application {
 
@@ -69,9 +71,13 @@ public class Application {
         gameMap.at(15,  8).addItem(new ShadowtreeFragment());
         gameMap.at(20,  3).addItem(new ShadowtreeFragment());
         gameMap.at(2,  5).addItem(new ShadowtreeFragment());
+        gameMap.at(30,  5).addItem(new ShadowtreeFragment());
+        gameMap.at(40,  5).addItem(new ShadowtreeFragment());
 
-        gameMap.at(6, 8).addItem(new ShortSword());
-        gameMap.at(8, 8).addItem(new GreatKnife());
+        gameMap.at(6, 8).addItem(new ShortSword(new QuickStep()));
+        gameMap.at(8, 8).addItem(new GreatKnife(new LifeSteal()));
+        gameMap.at(9, 9).addItem(new GreatKnife(new QuickStep()));
+
         gameMap.at(42, 4).addActor(new FurnaceGolem(player));
 
         world.run();
