@@ -11,6 +11,7 @@ import game.weapons.ExplosionEffect;
 public class Scarab extends ConsumableEnemy {
     private final int HEAL_AMOUNT = 30;
     private final int MANA_AMOUNT = 50;
+    private final int EFFECT_DURATION = 10;
     /**
      * Constructor for an enemy with name, display character, and hit points.
      */
@@ -21,7 +22,7 @@ public class Scarab extends ConsumableEnemy {
 
     @Override
     String applyEffect(Actor actor) {
-        actor.addStatusEffect(new MaxStatEffect(HEAL_AMOUNT, MANA_AMOUNT));
+        actor.addStatusEffect(new MaxStatEffect(HEAL_AMOUNT, MANA_AMOUNT, EFFECT_DURATION));
         return this + " is consumed by " + actor + ". " + actor + "'s max health is increased by " + HEAL_AMOUNT + " and mana is increased by " + MANA_AMOUNT;
     }
 
