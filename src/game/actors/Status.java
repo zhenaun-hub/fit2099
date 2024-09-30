@@ -13,4 +13,5 @@ public enum Status {
     HOSTILE_TO_ENEMY,
     HOSTILE_TO_PLAYER,
     FIRE_RESISTANT,
+    POISON_RESISTANT
 }
