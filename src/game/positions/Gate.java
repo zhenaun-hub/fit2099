@@ -17,7 +17,6 @@ public class Gate extends Ground {
      * Constructor.
      *
      * @param displayChar character to display for this type of terrain
-     * @param name
      */
     public Gate(char displayChar, GameMap newMap, Location newLocation, String name) {
         super(displayChar, name);
