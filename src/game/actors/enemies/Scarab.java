@@ -1,11 +1,10 @@
 package game.actors.enemies;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.behaviours.WanderBehaviour;
+import game.actors.effects.MaxStatEffect;
 import game.items.CrimsonTear;
 import game.weapons.ExplosionEffect;
 
@@ -22,8 +21,7 @@ public class Scarab extends ConsumableEnemy {
 
     @Override
     String applyEffect(Actor actor) {
-        actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEAL_AMOUNT);
-        actor.modifyAttributeMaximum(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MANA_AMOUNT);
+        actor.addStatusEffect(new MaxStatEffect(HEAL_AMOUNT, MANA_AMOUNT));
         return this + " is consumed by " + actor + ". " + actor + "'s max health is increased by " + HEAL_AMOUNT + " and mana is increased by " + MANA_AMOUNT;
     }
 
