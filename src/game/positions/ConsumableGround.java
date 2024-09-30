@@ -8,14 +8,14 @@ import game.actions.ConsumeAction;
 import game.items.Consumable;
 
 public abstract class ConsumableGround extends Ground implements Consumable {
-    private String name;
+    private final String NAME;
     /**
      * Constructor.
      *
      */
     public ConsumableGround(String name, char displayChar) {
         super(displayChar, name);
-        this.name = name;
+        this.NAME = name;
     }
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
@@ -28,6 +28,6 @@ public abstract class ConsumableGround extends Ground implements Consumable {
 
     @Override
     public String consume(Actor actor) {
-        return name + " is consumed by " + actor;
+        return NAME + " is consumed by " + actor;
     }
 }
