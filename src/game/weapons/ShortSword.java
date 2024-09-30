@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actors.Ability;
 import game.actors.PlayerStats;
+import game.actors.Status;
 
 /**
  * Class representing a Short Sword weapon.
@@ -53,7 +54,7 @@ public class ShortSword extends WeaponItem {
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = new ActionList();
-        if (otherActor.hasCapability(Ability.CAN_WIELD_WEAPON)) {
+        if (otherActor.hasCapability(Status.HOSTILE_TO_PLAYER)) {
             String direction = location.toString();
             actions.add(new AttackAction(otherActor, direction, this));
         }
