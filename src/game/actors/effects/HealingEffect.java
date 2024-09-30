@@ -7,18 +7,20 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
 
 public class HealingEffect extends StatusEffect {
-    private static final int DURATION = 5;
-    private int turnsLeft = DURATION;
-    private int healAmount;
-    public HealingEffect(int healAmount) {
+    private int turnsLeft;
+    private final int HEAL_AMOUNT;
+
+    public HealingEffect(int healAmount, int duration) {
         super("Healing Effect");
-        this.healAmount = healAmount;
+        this.HEAL_AMOUNT = healAmount;
+        this.turnsLeft = duration;
     }
 
     @Override
     public void tick(Location location, Actor actor) {
         super.tick(location, actor);
-        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, healAmount);
+        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEAL_AMOUNT);
+        System.out.println("test");
         turnsLeft--;
         if (turnsLeft <= 0) {
             actor.removeStatusEffect(this);
