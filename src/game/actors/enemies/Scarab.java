@@ -30,8 +30,8 @@ public class Scarab extends ConsumableEnemy {
     public String unconscious(Actor actor, GameMap map) {
         Location currentLocation = map.locationOf(this);
         // trigger explosion
-        ExplosionEffect explosionEffect = new ExplosionEffect();
-        explosionEffect.triggerExplosionEffect(currentLocation);
+        ExplosionEffect scarabExplosion = new ExplosionEffect(25, 100, false);
+        scarabExplosion.triggerExplosionEffect(currentLocation);
         // drop crimson tear
         map.at(currentLocation.x(), currentLocation.y()).addItem(new CrimsonTear());
         map.removeActor(this);  // Remove player from the map

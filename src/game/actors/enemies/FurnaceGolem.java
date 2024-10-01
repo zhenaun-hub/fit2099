@@ -33,7 +33,7 @@ public class FurnaceGolem extends Enemy{
         StompAttack stompAttack = new StompAttack();
 
         // Attach the ExplosionEffect to the StompAttack
-        stompAttack.addAttackEffect(new ExplosionEffect());
+        stompAttack.addAttackEffect(new ExplosionEffect(50, 10, true));
 
         // Set the intrinsic weapon
         this.setIntrinsicWeapon(stompAttack);
