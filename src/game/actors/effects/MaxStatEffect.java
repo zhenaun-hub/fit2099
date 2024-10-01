@@ -5,7 +5,13 @@ import edu.monash.fit2099.engine.actors.StatusEffect;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
-
+/**
+ * Represents a temporary status effect that increases an actor's maximum health and/or mana
+ * for a specified duration. After the duration ends, the stat increases are reverted, and the effect is removed.
+ *
+ * Created by:
+ * @author James Lay
+ */
 public class MaxStatEffect extends StatusEffect {
     private int turnsLeft;
     private final int DURATION;
@@ -13,7 +19,7 @@ public class MaxStatEffect extends StatusEffect {
     private final Integer MANA_INCREASE;
 
     /**
-     * Constructor for a dynamic max stat effect with configurable duration.
+     * Constructs a MaxStatEffect that temporarily increases maximum health and/or mana.
      *
      * @param healthIncrease the amount to increase maximum health (can be null)
      * @param manaIncrease   the amount to increase maximum mana (can be null)
@@ -26,7 +32,13 @@ public class MaxStatEffect extends StatusEffect {
         this.HEALTH_INCREASE = healthIncrease;
         this.MANA_INCREASE = manaIncrease;
     }
-
+    /**
+     * Applies the stat increases when the effect begins and reverts them when the duration ends.
+     * The effect's duration is decreased each turn.
+     *
+     * @param location the location of the actor
+     * @param actor    the actor affected by the max stat effect
+     */
     @Override
     public void tick(Location location, Actor actor) {
         super.tick(location, actor);

@@ -12,7 +12,13 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * A class that represents a random puddle of water.
+ * A class that represents a random puddle of water that can be consumed by actors to regain mana.
+ * The puddle has a 10% chance of spawning a Scarab upon consumption.
+ * <p>
+ * When consumed, the actor's mana increases by a fixed amount, and there is a small chance
+ * that a Scarab enemy will spawn in a nearby location if space is available.
+ * </p>
+ *
  * Created by:
  * @author Adrian Kristanto
  * Modified by: James Lay
@@ -21,11 +27,19 @@ import java.util.Random;
 public class Puddle extends ConsumableGround {
     private final int MANA_AMOUNT = 5;
     private final double SPAWN_CHANCE = 0.1;
-
+    /**
+     * Constructor for the Puddle class.
+     * Initialises the puddle with a specific name and display character.
+     */
     public Puddle() {
         super("Puddle", '~');
     }
-
+    /**
+     * Consumes the puddle, increasing the actor's mana by a specified amount.
+     *
+     * @param actor The actor that consumes the puddle.
+     * @return A string describing the result of the consumption.
+     */
     @Override
     public String consume(Actor actor) {
         actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MANA_AMOUNT);
@@ -36,7 +50,13 @@ public class Puddle extends ConsumableGround {
 //            result += spawnScarab(actor);
         return result;
     }
-
+    /**
+     * Attempts to spawn a Scarab enemy in one of the adjacent locations around the actor.
+     *
+     * @param actor The actor that consumes the puddle.
+     * @param map   The game map where the actor resides.
+     * @return A string describing whether a Scarab has been spawned or if there was no space available.
+     */
     private String spawnScarab(Actor actor, GameMap map) {
         Location actorLocation = map.locationOf(actor);
         // get adjacent locations
