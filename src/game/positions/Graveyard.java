@@ -19,8 +19,8 @@ import java.util.function.Supplier;
 public class Graveyard extends SpawningGround {
     private Supplier<Actor> spawnSupplier;
 
-    public Graveyard(char displayChar, String name, double spawnChance, Supplier<Actor> spawnSupplier) {
-        super('G', name, spawnChance);
+    public Graveyard(double spawnChance, Supplier<Actor> spawnSupplier) {
+        super('G', "Graveyard", spawnChance);
         this.spawnSupplier = spawnSupplier;
     }
 
@@ -30,6 +30,7 @@ public class Graveyard extends SpawningGround {
         if (rand.nextDouble() < spawnChance && !location.containsAnActor()) {
             Actor newActor = spawnSupplier.get();
             location.addActor(newActor);
+            System.out.println(newActor + " has spawned at " + location);
         }
     }
 }
