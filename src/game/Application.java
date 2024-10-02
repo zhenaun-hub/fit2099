@@ -13,6 +13,7 @@ import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -73,13 +74,20 @@ public class Application {
         GameMap gameMap2 = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
         GameMap gameMap3 = new GameMap("Belurat, Sewers", groundFactory, map3);
 
-        Gate gateToBeluratTower = new Gate('H', gameMap2, gameMap2.at(20,9), "Gate to " + gameMap2);
-        Gate gateToBeluratSewers = new Gate('H', gameMap3, gameMap3.at(0,5), "Gate to "+ gameMap3);
-        Gate gateTowerGravesite = new Gate('H', gameMap, gameMap.at(44,3), "Gate to " + gameMap);
-        Gate gateSewersGravesite = new Gate('H', gameMap, gameMap.at(44,4), "Gate to " + gameMap);
+        ArrayList<GameMap> beluratMaps = new ArrayList<>();
+        beluratMaps.add(gameMap2);
+        beluratMaps.add(gameMap3);
 
-        gameMap.at(44,3).setGround(gateToBeluratTower);
-        gameMap.at(44,4).setGround(gateToBeluratSewers);
+        ArrayList<GameMap> graveSiteMaps = new ArrayList<>();
+        graveSiteMaps.add(gameMap);
+
+        Gate gateToBelurat = new Gate('H', beluratMaps, gameMap2.at(20,9), "Gate to " + gameMap2);
+        Gate gateTowerGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,3), "Gate to " + gameMap);
+        Gate gateSewersGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,4), "Gate to " + gameMap);
+
+        //  gameMap.at(44,3).setGround(gateToBeluratTower);
+        gameMap.at(6,6).setGround(gateToBelurat);
+
         gameMap2.at(20,9).setGround(gateTowerGravesite);
         gameMap3.at(0,5).setGround(gateSewersGravesite);
 
