@@ -7,6 +7,8 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.MapChangeAction;
 
+import java.util.ArrayList;
+
 /**
  * Class that represents a Gate object
  * A Gate is a ground in the map that allows a user the option to go to a new map
@@ -15,7 +17,7 @@ import game.actions.MapChangeAction;
  */
 public class Gate extends Ground {
 
-    private final GameMap NEW_MAP;
+    private final ArrayList<GameMap> NEW_MAPS;
     private final Location NEW_LOCATION;
 
 
@@ -27,9 +29,9 @@ public class Gate extends Ground {
      * @param newLocation the position on the new map where the actor will spawn
      * @param name name of the gate
      */
-    public Gate(char displayChar, GameMap newMap, Location newLocation, String name) {
+    public Gate(char displayChar, ArrayList<GameMap> newMap, Location newLocation, String name) {
         super(displayChar, name);
-        this.NEW_MAP = newMap;
+        this.NEW_MAPS = newMap;
         this.NEW_LOCATION = newLocation;
     }
 
