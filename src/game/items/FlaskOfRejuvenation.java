@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public class FlaskOfRejuvenation extends Flask {
+public class FlaskOfRejuvenation extends MultiUseConsumable {
     /**
      * Amount of mana points restored by the flask.
      */

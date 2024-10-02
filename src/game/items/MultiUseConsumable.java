@@ -8,7 +8,7 @@ import game.actions.ConsumeAction;
 /**
  * Abstract class representing flasks that can be consumed by an actor.
  * <p>
- * A Flask can have multiple charges, and each use reduces the number of charges. Once the charges run out,
+ * A MultiUseConsumable can have multiple charges, and each use reduces the number of charges. Once the charges run out,
  * the flask will not be consumed, but a message indicating that it is empty will be displayed.
  * Subclasses should implement the {@link #applyEffect(Actor)} method to define the specific effect
  * the flask has when consumed.
@@ -18,7 +18,7 @@ import game.actions.ConsumeAction;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public abstract class Flask extends Item implements Consumable  {
+public abstract class MultiUseConsumable extends Item implements Consumable  {
 
     private String name;
     /**
@@ -34,7 +34,7 @@ public abstract class Flask extends Item implements Consumable  {
      * @param displayChar the character to use to represent this flask if it is on the ground
      * @param charges the number of charges the flask has
      */
-    public Flask(String name, char displayChar, int charges) {
+    public MultiUseConsumable(String name, char displayChar, int charges) {
         super( name,displayChar, true);
         this.charges = charges;
     }

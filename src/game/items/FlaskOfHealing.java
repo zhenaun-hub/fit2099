@@ -1,8 +1,6 @@
 package game.items;
 
-import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.actions.ConsumeAction;
 
 /**
  * Class representing a Flask of Healing, which heals the actor when consumed.
@@ -13,7 +11,7 @@ import game.actions.ConsumeAction;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public class FlaskOfHealing extends Flask {
+public class FlaskOfHealing extends MultiUseConsumable {
     /**
      * Amount of hit points healed by the flask.
      */

@@ -13,9 +13,8 @@ import java.util.Random;
  * @author Zhen Aun Lim
  * @version 1.0
  */
-public class StompAttack extends IntrinsicWeapon {
+public class StompAttack extends EffectIntrinsicWeapon {
     private static final int STOMP_DAMAGE = 100;
-    private static final int EXPLOSION_CHANCE = 10; // 10% chance
 
 
     /**
@@ -25,30 +24,6 @@ public class StompAttack extends IntrinsicWeapon {
      */
     public StompAttack() {
         super(STOMP_DAMAGE, "stomps",5);
-    }
-
-    /**
-     * Performs the stomp attack on the target and has a chance to trigger an explosion.
-     *
-     * @param attacker The actor performing the stomp attack.
-     * @param target The target actor being attacked.
-     * @param map The game map where the attack is taking place.
-     * @return A description of the attack result, including whether an explosion was triggered.
-     */
-    @Override
-    public String attack(Actor attacker, Actor target, GameMap map) {
-        String result = super.attack(attacker, target, map);
-
-        // 10% chance to trigger explosion effect
-        Random random = new Random();
-        if (random.nextInt(100) < EXPLOSION_CHANCE) {
-            result += "\n" + attacker + "'s stomp attack results in a shockwave in the surrounding areas!";
-
-            ExplosionEffect explosion = new ExplosionEffect();
-            explosion.triggerExplosionEffect(map.locationOf(attacker));
-        }
-        return result;
-
     }
 
 
