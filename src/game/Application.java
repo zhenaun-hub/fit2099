@@ -9,10 +9,7 @@ import game.actors.enemies.FurnaceGolem;
 import game.items.FlaskOfHealing;
 import game.items.FlaskOfRejuvenation;
 import game.items.ShadowtreeFragment;
-import game.positions.Dirt;
-import game.positions.Floor;
-import game.positions.Puddle;
-import game.positions.Wall;
+import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 
@@ -32,8 +29,7 @@ public class Application {
 
         World world = new World(new Display());
 
-        FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(),
-                new Wall(), new Floor(), new Puddle());
+        FancyGroundFactory groundFactory = new FancyGroundFactory(new Dirt(), new Wall(), new Floor(), new Puddle(),new PoisonSwamp());
 
         List<String> map = Arrays.asList(
                 "..........~~~~~~~...~~~~~~~......~...........",
@@ -47,18 +43,61 @@ public class Application {
                 "~~~~~.........~~~~~~~~.......~~~~~~~.........",
                 "~~~~~~.......~~~~~~~~~~.....~~~~~~~~.........");
 
-        GameMap gameMap = new GameMap("Gravesite Plain", groundFactory, map);
-        world.addGameMap(gameMap);
+        List<String> map2 = Arrays.asList(
+                "###########........................##########",
+                "#____#____#......................._____#____#",
+                "#____#_.._#.#...~~~.......~~~....#____#____##",
+                "###_~~____###...~~~..~~~..~~~...####______###",
+                "###...____###..~~~~..~~~~..~~~...######_____#",
+                "##~~###..####..~~~...~~~.....~~~..####..#####",
+                "##__.....####..~~~.~~~~~..~~~....#####____###",
+                "###..##..##.#..~~..~~~~~..~~~~....####~..####",
+                "#....__..__.#..~~..~~~~~~..~~....__~~~~######",
+                "###########....................##############"
+        );
 
-        // BEHOLD, ELDEN THING!
-        for (String line : FancyMessage.TITLE.split("\n")) {
-            new Display().println(line);
-            try {
-                Thread.sleep(200);
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
-        }
+        List<String> map3 = Arrays.asList(
+                "##++++++#####++++++++~~~~~++++",
+                "##+++++++###+++++++++~~~~~++++",
+                "##++++++++++++++++++~~~~~~~++~",
+                "###+++++++++++++++.~~~~~~~~.~~",
+                "~~~~~.+++++~~~++++~~~~~~~~~..~",
+                "~~~~~~~~~~~~~~~++++~~~~+++~...",
+                "~~~~+~~~~~~~~~~+++++~~~~~~~###",
+                "+~~~~++####~~~~~++++##.~++~###",
+                "++~~+++#####~~~~~++###++~~~###",
+                "+~~++++######~~~~++###++~~~###"
+        );
+
+        GameMap gameMap = new GameMap("Gravesite Plain", groundFactory, map);
+        GameMap gameMap2 = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
+        GameMap gameMap3 = new GameMap("Belurat, Sewers", groundFactory, map3);
+
+        Gate gateToBeluratTower = new Gate('H', gameMap2, gameMap2.at(20,9), "Gate to " + gameMap2);
+        Gate gateToBeluratSewers = new Gate('H', gameMap3, gameMap3.at(0,5), "Gate to "+ gameMap3);
+        Gate gateTowerGravesite = new Gate('H', gameMap, gameMap.at(44,3), "Gate to " + gameMap);
+        Gate gateSewersGravesite = new Gate('H', gameMap, gameMap.at(44,4), "Gate to " + gameMap);
+
+        gameMap.at(44,3).setGround(gateToBeluratTower);
+        gameMap.at(44,4).setGround(gateToBeluratSewers);
+        gameMap2.at(20,9).setGround(gateTowerGravesite);
+        gameMap3.at(0,5).setGround(gateSewersGravesite);
+
+
+        world.addGameMap(gameMap);
+        world.addGameMap(gameMap2);
+        world.addGameMap(gameMap3);
+
+//
+//        // BEHOLD, ELDEN THING!
+//        for (String line : FancyMessage.TITLE.split("\n")) {
+//            new Display().println(line);
+//            try {
+//                Thread.sleep(200);
+//            } catch (Exception exception) {
+//                exception.printStackTrace();
+//            }
+//        }
 
         Player player = new Player("Tarnished", '@', 150,100,5);
         world.addPlayer(player, gameMap.at(7, 4));

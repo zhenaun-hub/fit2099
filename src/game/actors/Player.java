@@ -12,6 +12,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.FancyMessage;
 import game.weapons.BareFist;
 
+
 /**
  * Class representing the Player.
  * Created by:
@@ -21,7 +22,6 @@ import game.weapons.BareFist;
  * @version 2.0
  */
 public class Player extends Actor implements Targetable {
-
 
     /**
      * Constructor.
