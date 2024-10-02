@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.AttackAction;
 import game.actors.Ability;
 import game.actors.PlayerStats;
+import game.actors.Status;
 import game.weapons.weaponarts.WeaponArt;
 
 import java.util.Random;
@@ -131,12 +132,12 @@ public abstract class WeaponItem extends Item implements Weapon {
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = new ActionList();
-        actions.add(new AttackAction(otherActor, location.toString(), this));
-//        if (otherActor.hasCapability(Ability.CAN_WIELD_WEAPON)) {
-//            String direction = location.toString();
-//            actions.add(new AttackAction(otherActor, direction, this));
-//            return actions;
-//        }
+
+        if (otherActor.hasCapability(Status.HOSTILE_TO_PLAYER)) {
+            String direction = location.toString();
+            actions.add(new AttackAction(otherActor, direction, this));
+            return actions;
+        }
         return actions;
     }
 }
