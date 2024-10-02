@@ -88,16 +88,16 @@ public class Application {
         world.addGameMap(gameMap2);
         world.addGameMap(gameMap3);
 
-//
-//        // BEHOLD, ELDEN THING!
-//        for (String line : FancyMessage.TITLE.split("\n")) {
-//            new Display().println(line);
-//            try {
-//                Thread.sleep(200);
-//            } catch (Exception exception) {
-//                exception.printStackTrace();
-//            }
-//        }
+
+        // BEHOLD, ELDEN THING!
+        for (String line : FancyMessage.TITLE.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
 
         Player player = new Player("Tarnished", '@', 150,100,5);
         world.addPlayer(player, gameMap.at(7, 4));
