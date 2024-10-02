@@ -85,8 +85,7 @@ public class Application {
         Gate gateTowerGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,3), "Gate to " + gameMap);
         Gate gateSewersGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,4), "Gate to " + gameMap);
 
-        //  gameMap.at(44,3).setGround(gateToBeluratTower);
-        gameMap.at(6,6).setGround(gateToBelurat);
+        gameMap.at(44,3).setGround(gateToBelurat);
 
         gameMap2.at(20,9).setGround(gateTowerGravesite);
         gameMap3.at(0,5).setGround(gateSewersGravesite);
