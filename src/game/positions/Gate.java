@@ -46,7 +46,9 @@ public class Gate extends Ground {
     @Override
     public ActionList allowableActions (Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
-        actions.add(new MapChangeAction(NEW_MAP,NEW_LOCATION));
+        for (GameMap map: NEW_MAPS ) {
+            actions.add(new MapChangeAction(map,NEW_LOCATION));
+        }
         return actions;
     }
 
