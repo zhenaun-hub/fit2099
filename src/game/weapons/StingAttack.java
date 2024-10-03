@@ -23,7 +23,7 @@ public class StingAttack extends IntrinsicWeapon {
 
         // Check for poison chance and if the target is not poison-resistant
         if (new Random().nextDouble() < POISON_CHANCE && !target.hasCapability(Status.POISON_RESISTANT)) {
-            PoisonEffect poisonEffect = new PoisonEffect(POISON_DAMAGE, POISON_DURATION, "Poisoned");
+            PoisonEffect poisonEffect = new PoisonEffect(POISON_DAMAGE, POISON_DURATION, "Sting Attack Poison");
             target.addStatusEffect(poisonEffect);
             result += System.lineSeparator() + target + " is poisoned!";
         }
