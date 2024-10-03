@@ -3,7 +3,7 @@ package game.positions;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.PoisonEffect;
+import game.actors.effects.PoisonEffect;
 import game.actors.Status;
 
 /**

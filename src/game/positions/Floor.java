@@ -36,7 +36,7 @@ public class Floor extends Ground {
      */
     @Override
     public boolean canActorEnter(Actor actor) {
-        if (actor.hasCapability(Status.HOSTILE_TO_PLAYER)) {
+        if (actor.hasCapability(Status.CANNOT_ENTER_FLOOR)) {
             return false;
         } else return true;
     }

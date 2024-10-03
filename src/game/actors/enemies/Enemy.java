@@ -37,6 +37,7 @@ public abstract class Enemy extends Actor {
     public Enemy(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.HOSTILE_TO_PLAYER);
+        this.addCapability(Status.CANNOT_ENTER_FLOOR);
     }
 
     /**
