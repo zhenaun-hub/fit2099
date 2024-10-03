@@ -24,15 +24,28 @@ import java.util.Random;
  */
 
 public class ExplosionEffect implements AttackEffect{
+    private int shockwaveDamage;
+    private int explosionChance;
+    private boolean burnGround;
 
-    private static final int SHOCKWAVE_DAMAGE = 50;
-    private static final int EXPLOSION_CHANCE = 99; // 10% chance
+    /**
+     * Constructor for the ExplosionEffect, allowing dynamic shockwave damage and explosion chance.
+     *
+     * @param shockwaveDamage the amount of collateral damage dealt to nearby actors
+     * @param explosionChance the percentage chance (0-100) that an explosion occurs
+     * @param burnGround whether the explosion will set the ground on fire
+     */
+    public ExplosionEffect(int shockwaveDamage, int explosionChance, boolean burnGround) {
+        this.shockwaveDamage = shockwaveDamage;
+        this.explosionChance = explosionChance;
+        this.burnGround = burnGround;
+    }
 
     @Override
     public void applyEffect(Actor attacker, Actor target, GameMap map) {
         Random random = new Random();
 
-        if (random.nextInt(100) < EXPLOSION_CHANCE) {
+        if (random.nextInt(100) <= explosionChance) {
             String result = attacker + "'s attack results in a shockwave in the surrounding areas!";
             System.out.println(result);
 
@@ -58,11 +71,11 @@ public class ExplosionEffect implements AttackEffect{
         for (Location loc : surroundingLocations) {
             if (loc.containsAnActor()) {
                 Actor actor = loc.getActor();
-                actor.hurt(SHOCKWAVE_DAMAGE);
-                System.out.println(actor + " takes " + SHOCKWAVE_DAMAGE + " collateral damage from explosion.");
+                actor.hurt(shockwaveDamage);
+                System.out.println(actor + " takes " + shockwaveDamage + " collateral damage from explosion.");
             }
 
-            if (loc.getGround().hasCapability(Surface.BURNABLE)) {
+            if (burnGround && loc.getGround().hasCapability(Surface.BURNABLE)) {
                 loc.setGround(new BurningGround(loc.getGround(),5));
             }
         }

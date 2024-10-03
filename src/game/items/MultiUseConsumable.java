@@ -3,6 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeAction;
 
 /**
@@ -74,7 +75,7 @@ public abstract class MultiUseConsumable extends Item implements Consumable  {
      * @return A string describing the outcome of consuming the flask, either the applied effect or an empty message.
      */
     @Override
-    public String consume(Actor actor) {
+    public String consume(Actor actor, GameMap map) {
         if (hasCharges()) {
             String result = applyEffect(actor);
             decrementCharges();

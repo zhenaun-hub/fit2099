@@ -1,6 +1,8 @@
 package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
+
 /**
  * Interface representing an item or entity that can be consumed by an Actor.
  * <p>
@@ -18,5 +20,5 @@ public interface Consumable {
      * @param actor The actor consuming the item.
      * @return A string describing the outcome of consuming the item.
      */
-    String consume(Actor actor);
+    String consume(Actor actor, GameMap map);
 }

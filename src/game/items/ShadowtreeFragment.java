@@ -3,6 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.PlayerStats;
 
 /**
@@ -44,7 +45,7 @@ public class ShadowtreeFragment extends SingleUseConsumable  {
      * @return a string indicating the Shadowtree Fragment has been consumed and the player's attributes have been enhanced.
      */
     @Override
-    public String consume(Actor actor) {
+    public String consume(Actor actor, GameMap map) {
         actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 50);  // Increase max health
         actor.modifyAttributeMaximum(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, 25);    // Increase max mana
         actor.modifyAttributeMaximum(PlayerStats.STRENGTH, ActorAttributeOperations.INCREASE, 5);         // Increase strength
