@@ -74,7 +74,6 @@ public class Application {
         gameMap.at(6, 8).addItem(new ShortSword());
         gameMap.at(8, 8).addItem(new GreatKnife());
         gameMap.at(42, 4).addActor(new FurnaceGolem(player));
-        gameMap.at(15, 6).addActor(new Scarab());
         world.run();
     }
 }

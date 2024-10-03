@@ -44,10 +44,10 @@ public class Puddle extends ConsumableGround {
     public String consume(Actor actor, GameMap map) {
         actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, MANA_AMOUNT);
         String result = this + " consumed by " + actor + ". Mana is increased by " + MANA_AMOUNT;
-
-//        Random rand = new Random();
-//        if (rand.nextDouble() <= SPAWN_CHANCE) {
-//            result += spawnScarab(actor, map);
+        Random random = new Random();
+        if (random.nextDouble() <= SPAWN_CHANCE) {
+            result += "\n" + spawnScarab(actor, map);
+        }
         return result;
     }
     /**

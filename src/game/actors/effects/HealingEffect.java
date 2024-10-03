@@ -38,7 +38,6 @@ public class HealingEffect extends StatusEffect {
     public void tick(Location location, Actor actor) {
         super.tick(location, actor);
         actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, HEAL_AMOUNT);
-        System.out.println("test");
         turnsLeft--;
         if (turnsLeft <= 0) {
             actor.removeStatusEffect(this);
