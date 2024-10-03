@@ -114,7 +114,7 @@ public class Application {
 
 
         // Number of graveyards to place
-        int numberOfGraveyards = 3; // Adjust as needed
+        int numberOfGraveyards = 5; // Adjust as needed
 
         Random random = new Random();
 
