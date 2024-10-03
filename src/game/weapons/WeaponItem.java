@@ -10,6 +10,8 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.AttackAction;
 import game.actors.Ability;
 import game.actors.PlayerStats;
+import game.actors.Status;
+import game.weapons.weaponarts.WeaponArt;
 
 import java.util.Random;
 
@@ -28,7 +30,7 @@ public abstract class WeaponItem extends Item implements Weapon {
     private int hitRate;
     private final String verb;
     private float damageMultiplier;
-
+    private WeaponArt weaponArt;
 
     /**
      * Constructor.
@@ -48,6 +50,28 @@ public abstract class WeaponItem extends Item implements Weapon {
 
     }
 
+    //Second constructor for weapon items that have weapon arts
+    /**
+     * Constructor.
+     *
+     * @param name        name of the item
+     * @param displayChar character to use for display when item is on the ground
+     * @param damage      amount of damage this weapon does
+     * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
+     * @param hitRate     the probability/chance to hit the target.
+     * @param strengthRequired the strength required to wield the weapon
+     * @param weaponArt the weapon art that the weapon has
+     */
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthRequired, WeaponArt weaponArt) {
+        super(name, displayChar, true);
+        this.damage = damage;
+        this.verb = verb;
+        this.hitRate = hitRate;
+        this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
+        this.weaponArt = weaponArt;
+    }
+
+
     /**
      * Attacks the target with the weapon.
      *
@@ -62,16 +86,24 @@ public abstract class WeaponItem extends Item implements Weapon {
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
         Random rand = new Random();
+        String result = "";
+
         if (!(rand.nextInt(100) < this.hitRate)) {
-            return attacker + " misses " + target + ".";
+            result = attacker + " misses " + target + ".";
+
+            if (weaponArt != null) {
+                result += "\n" + weaponArt.applyEffect(attacker, target, map);
+            }
+            return result;
         }
 
-        int finalDamage = Math.round(damage * damageMultiplier);
+        target.hurt(Math.round(damage * damageMultiplier));
+        result = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
-        target.hurt(finalDamage);
+        if (weaponArt != null) {
+            result += "\n" + weaponArt.applyEffect(attacker, target, map);
+        }
 
-        return String.format("%s %s %s for %d damage", attacker, verb, target, finalDamage);
+        return result;
     }
-
-
 }
