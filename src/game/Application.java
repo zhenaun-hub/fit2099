@@ -1,12 +1,15 @@
 package game;
 
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.actors.enemies.FurnaceGolem;
+import game.actors.enemies.ManFly;
 import game.actors.enemies.Scarab;
+import game.actors.enemies.Spirit;
 import game.items.FlaskOfHealing;
 import game.items.FlaskOfRejuvenation;
 import game.items.ShadowtreeFragment;
@@ -19,6 +22,8 @@ import game.weapons.weaponarts.QuickStep;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
+import java.util.function.Supplier;
 
 /**
  * The main class to start the game.
@@ -100,6 +105,35 @@ public class Application {
         world.addGameMap(gameMap2);
         world.addGameMap(gameMap3);
 
+        Player player = new Player("Tarnished", '@', 150,100,5);
+
+        Supplier<Actor> spiritSupplier = () -> new Spirit(player);
+        double towerSpawnChance = 0.20; // 20% chance
+
+
+        Supplier<Actor> manFlySupplier = () -> new ManFly(player);
+        double sewerSpawnChance = 0.15; // 15% chance
+
+
+        // Number of graveyards to place
+        int numberOfGraveyards = 3; // Adjust as needed
+
+        Random random = new Random();
+
+        // For the tower map
+        for (int i = 0; i < numberOfGraveyards; i++) {
+            int x = random.nextInt(gameMap2.getXRange().max());
+            int y = random.nextInt(gameMap2.getYRange().max());
+            gameMap2.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
+        }
+
+        // For the sewer map
+        for (int i = 0; i < numberOfGraveyards; i++) {
+            int x = random.nextInt(gameMap3.getXRange().max());
+            int y = random.nextInt(gameMap3.getYRange().max());
+            gameMap3.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
+        }
+
 
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
@@ -111,7 +145,7 @@ public class Application {
             }
         }
 
-        Player player = new Player("Tarnished", '@', 150,100,5);
+
         world.addPlayer(player, gameMap.at(7, 4));
 
         gameMap.at(6,5).addItem(new FlaskOfHealing());
