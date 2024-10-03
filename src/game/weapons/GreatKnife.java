@@ -17,8 +17,10 @@ public class GreatKnife extends WeaponItem {
      * The Great Knife deals 75 damage, has a hit rate of 60%, and requires a minimum of 5 strength to wield.
      */
     public GreatKnife() {
-        super("Great Knife", '†', 75, "slashes", 60, 5);
+        super("Great Knife", '†', 75, "slashes", 60);
     }
+
+
 
     /**
      * Constructor for the Great Knife with a weapon art.

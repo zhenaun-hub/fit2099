@@ -17,12 +17,12 @@ import java.util.Random;
 
 /**
  * Abstract class representing items that can be used as weapons.
+ *
  * This class implements the {@link Weapon} interface and defines general weapon behaviors,
  * such as attacking a target, picking up the weapon if the actor has enough strength,
  * and listing possible actions for the weapon.
  * Modified by:
  * @author Zhen Aun Lim
- * @author iama0001
  */
 public abstract class WeaponItem extends Item implements Weapon {
     private static final float DEFAULT_DAMAGE_MULTIPLIER = 1.0f;
@@ -30,7 +30,6 @@ public abstract class WeaponItem extends Item implements Weapon {
     private int hitRate;
     private final String verb;
     private float damageMultiplier;
-    private int strengthRequired;
     private WeaponArt weaponArt;
 
     /**
@@ -42,13 +41,13 @@ public abstract class WeaponItem extends Item implements Weapon {
      * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
      * @param hitRate     the probability/chance to hit the target.
      */
-    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate, int strengthRequired) {
+    public WeaponItem(String name, char displayChar, int damage, String verb, int hitRate) {
         super(name, displayChar, true);
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
-        this.strengthRequired = strengthRequired;
+
     }
 
     //Second constructor for weapon items that have weapon arts
@@ -69,15 +68,15 @@ public abstract class WeaponItem extends Item implements Weapon {
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
-        this.strengthRequired = strengthRequired;
         this.weaponArt = weaponArt;
     }
 
+
     /**
      * Attacks the target with the weapon.
+     *
      * The weapon has a chance to miss depending on its hit rate. If the attack succeeds,
      * it reduces the target's health by the weapon's damage.
-     * If the weapon has a weapon art, the weapon art is applied after the attack, regardless of whether the attack hits or misses.
      *
      * @param attacker the actor performing the attack
      * @param target the actor being attacked
@@ -106,40 +105,5 @@ public abstract class WeaponItem extends Item implements Weapon {
         }
 
         return result;
-    }
-
-    /**
-     * Returns the action to pick up the weapon if the actor has the required strength and capability.
-     *
-     * @param actor the actor attempting to pick up the weapon
-     * @return a PickUpAction if the actor meets the requirements, null otherwise
-     */
-    @Override
-    public PickUpAction getPickUpAction(Actor actor) {
-        if (actor.hasCapability(Ability.CAN_WIELD_WEAPON) && actor.getAttribute(PlayerStats.STRENGTH) >= strengthRequired ) {
-            return new PickUpAction(this);
-        } else {
-            return null;
-        }
-    }
-
-    /**
-     * Returns the list of actions allowed with this weapon.
-     * If the actor has the required capability, an attack action is added to the list.
-     *
-     * @param otherActor the actor holding or interacting with the weapon
-     * @param location the location of the weapon
-     * @return the list of allowable actions for this weapon
-     */
-    @Override
-    public ActionList allowableActions(Actor otherActor, Location location) {
-        ActionList actions = new ActionList();
-
-        if (otherActor.hasCapability(Status.HOSTILE_TO_PLAYER)) {
-            String direction = location.toString();
-            actions.add(new AttackAction(otherActor, direction, this));
-            return actions;
-        }
-        return actions;
     }
 }
