@@ -3,7 +3,7 @@ package game.weapons;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.actors.PoisonEffect;
+import game.PoisonEffect;
 import game.actors.Status;
 
 import java.util.Random;
