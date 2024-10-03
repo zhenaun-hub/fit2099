@@ -26,7 +26,7 @@ import java.util.Random;
 public class ExplosionEffect implements AttackEffect{
 
     private static final int SHOCKWAVE_DAMAGE = 50;
-    private static final int EXPLOSION_CHANCE = 99; // 10% chance
+    private static final int EXPLOSION_CHANCE = 10; // 10% chance
 
     @Override
     public void applyEffect(Actor attacker, Actor target, GameMap map) {
