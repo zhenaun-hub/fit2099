@@ -22,6 +22,7 @@ import java.util.Random;
  * and listing possible actions for the weapon.
  * Modified by:
  * @author Zhen Aun Lim
+ * @author iama0001
  */
 public abstract class WeaponItem extends Item implements Weapon {
     private static final float DEFAULT_DAMAGE_MULTIPLIER = 1.0f;
@@ -76,6 +77,7 @@ public abstract class WeaponItem extends Item implements Weapon {
      * Attacks the target with the weapon.
      * The weapon has a chance to miss depending on its hit rate. If the attack succeeds,
      * it reduces the target's health by the weapon's damage.
+     * If the weapon has a weapon art, the weapon art is applied after the attack, regardless of whether the attack hits or misses.
      *
      * @param attacker the actor performing the attack
      * @param target the actor being attacked

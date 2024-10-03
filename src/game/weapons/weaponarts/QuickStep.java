@@ -7,6 +7,11 @@ import edu.monash.fit2099.engine.positions.Location;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * A weapon art that allows the actor to move to a random adjacent location.
+ * Created by:
+ * @author iama0001
+ */
 public class QuickStep extends WeaponArt{
 
     /**
@@ -18,9 +23,10 @@ public class QuickStep extends WeaponArt{
 
     /**
      * Apply the effect of the weapon art.
+     * Gets all adjacent possible exits, and moves the actor to a random empty adjacent location if possible.
      *
      * @param actor the actor using the weapon art
-     * @param target the target of the weapon art
+     * @param target the target actor that is being attacked
      * @param map the map where the weapon art is used
      * @return a string describing the effect of the weapon art
      */
@@ -54,7 +60,7 @@ public class QuickStep extends WeaponArt{
      * Return a string describing the effect of the weapon art.
      *
      * @param attacker the actor using the weapon art
-     * @param target the target of the weapon art
+     * @param target the target actor that is being attacked
      * @return a string describing the effect of the weapon art
      */
     @Override
