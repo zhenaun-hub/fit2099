@@ -3,6 +3,7 @@ package game.items;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ConsumeAction;
 
 /**
@@ -48,7 +49,7 @@ public abstract class SingleUseConsumable extends Item implements Consumable {
      * @return a string indicating the item has been consumed by the actor.
      */
     @Override
-    public String consume(Actor actor) {
+    public String consume(Actor actor, GameMap map) {
 
         actor.removeItemFromInventory(this);
 

@@ -57,7 +57,8 @@ public abstract class ConsumableEnemy extends Enemy implements Consumable {
      * @return a string describing the result of the consumption
      */
     @Override
-    public String consume(Actor actor) {
+    public String consume(Actor actor, GameMap map) {
+        map.removeActor(this);
         return applyEffect(actor);
     }
 }
