@@ -3,6 +3,7 @@ package game;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.actors.enemies.FurnaceGolem;
@@ -16,9 +17,7 @@ import game.weapons.ShortSword;
 import game.weapons.weaponarts.LifeSteal;
 import game.weapons.weaponarts.QuickStep;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * The main class to start the game.
@@ -77,24 +76,21 @@ public class Application {
         GameMap gameMap2 = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
         GameMap gameMap3 = new GameMap("Belurat, Sewers", groundFactory, map3);
 
-        ArrayList<GameMap> beluratMaps = new ArrayList<>();
-        beluratMaps.add(gameMap2);
-        beluratMaps.add(gameMap3);
+        Map<GameMap, Location> mapToBeluratLocations = new HashMap<>();
+        mapToBeluratLocations.put(gameMap2,gameMap2.at(20,9));
+        mapToBeluratLocations.put(gameMap3,gameMap3.at(0,5));
 
-        ArrayList<GameMap> graveSiteMaps = new ArrayList<>();
-        graveSiteMaps.add(gameMap);
+        Map<GameMap, Location> mapToGraveSiteLocations = new HashMap<>();
+        mapToGraveSiteLocations.put(gameMap,gameMap.at(44,3));
 
-        Gate gateToBelurat = new Gate('H', beluratMaps, gameMap2.at(20,9), "Gate to " + gameMap2);
-        Gate gateTowerGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,3), "Gate to " + gameMap);
-        Gate gateSewersGravesite = new Gate('H', graveSiteMaps, gameMap.at(44,4), "Gate to " + gameMap);
 
-        gameMap.at(44,3).setGround(gateToBelurat);
+        Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + gameMap2);
+        Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gameMap);
+        Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gameMap);
 
+        gameMap.at(4,9).setGround(gateToBelurat);
         gameMap2.at(20,9).setGround(gateTowerGravesite);
         gameMap3.at(0,5).setGround(gateSewersGravesite);
-
-
-
 
         world.addGameMap(gameMap);
         world.addGameMap(gameMap2);
