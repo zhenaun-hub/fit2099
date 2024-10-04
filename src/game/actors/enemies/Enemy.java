@@ -52,9 +52,13 @@ public abstract class Enemy extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.getAction(this, map);
             if (action != null) {
+                if (!this.isConscious()) {
+                    this.unconscious(map);
+                }
                 return action;
             }
         }

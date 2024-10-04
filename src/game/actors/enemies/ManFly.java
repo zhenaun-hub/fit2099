@@ -28,6 +28,7 @@ public class ManFly extends Enemy {
     public ManFly(Targetable target) {
         super("Man-fly", '%', 50);
         this.setIntrinsicWeapon(new StingAttack());
+        this.addCapability(Status.POISON_RESISTANT);
 
         // Define behaviors
         this.addBehaviour(1, new AttackBehaviour(target));
@@ -37,4 +38,6 @@ public class ManFly extends Enemy {
         // Man-flies cannot enter floor tiles
         this.addCapability(Status.CANNOT_ENTER_FLOOR);
     }
+
+
 }

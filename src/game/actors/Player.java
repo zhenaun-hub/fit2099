@@ -99,8 +99,31 @@ public class Player extends Actor implements Targetable {
                 exception.printStackTrace();
             }
         }
-        map.removeActor(this);  // Remove player from the map
+        map.removeActor(this);
         return this + " met their demise in the hand of " + actor;    }
+
+    /**
+     * Handles the player's death.
+     * When the player dies from natural causes, the "YOU DIED" message is displayed and the player is removed from the map.
+     *
+     *
+     * @param map   The current game map.
+     * @return A message describing the player's demise.
+     */
+    @Override
+    public String unconscious(GameMap map) {
+
+        for (String line : FancyMessage.YOU_DIED.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+        super.unconscious(map);
+        return this + " ceased to exist.";
+    }
 
     @Override
     public Location getLocation(GameMap map) {
