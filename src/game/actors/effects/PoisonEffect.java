@@ -2,6 +2,7 @@ package game.actors.effects;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.StatusEffect;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Location;
 
 /**
@@ -14,6 +15,7 @@ public class PoisonEffect extends StatusEffect {
 
     private final int DAMAGE_PER_TURN;
     private int remainingTurn;
+    private final Display display = new Display();
 
     /**
      * Constructor for poison effect.
@@ -42,7 +44,7 @@ public class PoisonEffect extends StatusEffect {
             remainingTurn--;
         }
         if (remainingTurn==0) {
-            System.out.println(actor + " is no longer poisoned by " + this + ".");
+            display.println(actor + " is no longer poisoned by " + this + ".");
             actor.removeStatusEffect(this);
         }
 
