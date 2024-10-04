@@ -20,7 +20,7 @@ import java.util.Map;
  */
 public class Gate extends Ground {
 
-    private final Map<GameMap,Location> mapLocationMap;
+    private final Map<GameMap,Location> MAP_LOCATION_TO_MAP;
 
     /**
      * Constructor for Gate class
@@ -31,7 +31,7 @@ public class Gate extends Ground {
      */
     public Gate(char displayChar, Map<GameMap,Location> mapLocationMap, String name) {
         super(displayChar, name);
-        this.mapLocationMap = mapLocationMap;
+        this.MAP_LOCATION_TO_MAP = mapLocationMap;
     }
 
 
@@ -47,7 +47,7 @@ public class Gate extends Ground {
     @Override
     public ActionList allowableActions (Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
-        for(Map.Entry<GameMap,Location> entry : mapLocationMap.entrySet()) {
+        for(Map.Entry<GameMap,Location> entry : MAP_LOCATION_TO_MAP.entrySet()) {
             GameMap map = entry.getKey();
             Location newLocation = entry.getValue();
             actions.add(new MapChangeAction(map, newLocation));
