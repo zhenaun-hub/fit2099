@@ -31,12 +31,14 @@ public class LifeSteal extends WeaponArt {
      */
     @Override
     public String applyEffect(Actor actor, Actor target, GameMap map){
+        String resultWithNoWeaponArt = "";
+
         if (actor.getAttribute(BaseActorAttributes.MANA) >= getManaCost()){
             actor.heal(HEAL_AMOUNT);
             actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.DECREASE, getManaCost());
             return effectDescription(actor, target);
         }
-        return "";
+        return resultWithNoWeaponArt;
     }
 
     /**
