@@ -39,20 +39,23 @@ public class PoisonEffect extends StatusEffect {
      */
     @Override
     public void tick (Location location, Actor actor) {
-
-        if (remainingTurn > 0 ) {
+        if (location == null) {
+            return;
+        }
+        if (remainingTurn > 0) {
             actor.hurt(DAMAGE_PER_TURN);
             if (!actor.isConscious()) {
                 actor.removeStatusEffect(this);
+                actor.unconscious(location.map());
+                return;
             } else {
                 remainingTurn--;
             }
         }
-        if (remainingTurn==0) {
+        if (remainingTurn == 0) {
             display.println(actor + " is no longer poisoned by " + this + ".");
             actor.removeStatusEffect(this);
         }
-
     }
 
 
