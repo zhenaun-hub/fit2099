@@ -18,6 +18,7 @@ import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponarts.LifeSteal;
+import game.weapons.weaponarts.Memento;
 import game.weapons.weaponarts.QuickStep;
 
 import java.util.Arrays;
@@ -158,6 +159,7 @@ public class Application {
         gameMap.at(6, 8).addItem(new ShortSword(new QuickStep()));
         gameMap.at(8, 8).addItem(new GreatKnife(new LifeSteal()));
         gameMap.at(9, 9).addItem(new GreatKnife(new QuickStep()));
+        gameMap.at(12,7).addItem(new GreatKnife((new Memento())));
 
         gameMap.at(42, 4).addActor(new FurnaceGolem(player));
         world.run();
