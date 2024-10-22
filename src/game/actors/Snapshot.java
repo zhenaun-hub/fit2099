@@ -1,25 +1,18 @@
 package game.actors;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Snapshot {
-    private int health;
-    private int mana;
-    private int strength;
+    private final Map<String, Object> savedData = new HashMap<>();
 
-    public Snapshot(int health, int mana, int strength) {
-        this.health = health;
-        this.mana = mana;
-        this.strength = strength;
+    // Save data as key value pair
+    public void save(String key, Object value) {
+        savedData.put(key, value);
+    }
+    // Retrieve data
+    public Object get(String key) {
+        return savedData.get(key);
     }
 
-    public int getHealth() {
-        return health;
-    }
-
-    public int getMana() {
-        return mana;
-    }
-
-    public int getStrength() {
-        return strength;
-    }
 }

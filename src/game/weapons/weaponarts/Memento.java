@@ -1,14 +1,12 @@
 package game.weapons.weaponarts;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actors.PlayerStats;
 import game.actors.Snapshot;
+import game.actors.memento.MementoData;
+import game.actors.memento.MementoManager;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.Stack;
 
@@ -28,6 +26,11 @@ public class Memento extends WeaponArt{
 
     @Override
     public String applyEffect(Actor actor, Actor target, GameMap map) {
+        MementoData mementoData = MementoManager.getMementoData(actor);
+
+        if (mementoData == null) {
+            return actor + " cannot use Memento.";
+        }
         // Ensure actor has enough hp to use weapon art
         if (actor.getAttribute(BaseActorAttributes.HEALTH) <= REQUIRED_HEALTH) {
             return actor + " does not have enough health to use Memento.";
@@ -38,13 +41,13 @@ public class Memento extends WeaponArt{
 
         // 50% chance to save or restore
         if (random.nextBoolean()) {
-            snapshots.push(new Snapshot(actor.getAttribute(BaseActorAttributes.HEALTH), actor.getAttribute(BaseActorAttributes.MANA), actor.getAttribute(PlayerStats.STRENGTH)));
+            Snapshot snapshot = new Snapshot();
+            mementoData.saveState(actor, snapshot);
+            snapshots.push(snapshot);
             return actor + " uses Memento to remember their current state.";
         } else if (!snapshots.isEmpty()) {
             Snapshot lastState = snapshots.pop();
-            actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, lastState.getHealth());
-            actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.UPDATE, lastState.getMana());
-            actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, lastState.getStrength());
+            mementoData.restoreState(actor, lastState);
             return actor + " uses Memento to restore their last remembered state.";
         }
 
