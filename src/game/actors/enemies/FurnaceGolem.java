@@ -27,7 +27,6 @@ public class FurnaceGolem extends Enemy{
         super("Furnace Golem", 'A', 1000);
         this.addBehaviour(1, new AttackBehaviour(target));
         this.addBehaviour(2,new FollowBehaviour(target));
-        this.addBehaviour(999, new WanderBehaviour());
         this.addCapability(Status.FIRE_RESISTANT);
         // Create a StompAttack
         StompAttack stompAttack = new StompAttack();

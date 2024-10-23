@@ -31,7 +31,6 @@ public class Spirit extends Enemy {
 
         // Define behaviors
         this.addBehaviour(1, new AttackBehaviour(target));
-        this.addBehaviour(999, new WanderBehaviour());
 
         // Spirits cannot enter floor tiles
         this.addCapability(Status.CANNOT_ENTER_FLOOR);
