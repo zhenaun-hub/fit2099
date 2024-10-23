@@ -80,9 +80,20 @@ public class Application {
                 "+~~++++######~~~~++###++~~~###"
         );
 
+        List<String> map4 = Arrays.asList(
+                "#################",
+                "#~~~..........~~#",
+                "#~~~...........~#",
+                "#~~.............#",
+                "#............~~~#",
+                "#..........~~~~~#",
+                "#######...#######"
+        );
+
         GameMap gameMap = new GameMap("Gravesite Plain", groundFactory, map);
         GameMap gameMap2 = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
         GameMap gameMap3 = new GameMap("Belurat, Sewers", groundFactory, map3);
+        GameMap gameMap4 = new GameMap("Stagefront", groundFactory, map4);
 
         Map<GameMap, Location> mapToBeluratLocations = new HashMap<>();
         mapToBeluratLocations.put(gameMap2,gameMap2.at(20,9));
@@ -94,14 +105,17 @@ public class Application {
         Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + gameMap2);
         Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gameMap);
         Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gameMap);
+        Gate gateToStagefront = new Gate ('H', mapToBeluratLocations, "Gate to " + gameMap4);
 
         gameMap.at(7,4).setGround(gateToBelurat);
         gameMap2.at(20,9).setGround(gateTowerGravesite);
         gameMap3.at(0,5).setGround(gateSewersGravesite);
+        gameMap.at(10,4).setGround(gateToStagefront);
         
         world.addGameMap(gameMap);
         world.addGameMap(gameMap2);
         world.addGameMap(gameMap3);
+        world.addGameMap(gameMap4);
 
         Player player = new Player("Tarnished", '@', 150,100,5);
 
