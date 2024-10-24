@@ -10,20 +10,37 @@ import game.actors.memento.MementoManager;
 import java.util.Random;
 import java.util.Stack;
 
-
+/**
+ * Memento is a weapon art that allows an actor to save and restore their state.
+ * The weapon art has a 50% chance of saving or restoring an actor's health, mana, and strength.
+ *
+ * Using Memento costs a small amount of health and can only be used when the actor has enough health.
+ *
+ * Created by:
+ * @author James Lay
+ */
 public class Memento extends WeaponArt{
     private final static int MANA_COST = 0;
     private final static int REQUIRED_HEALTH = 5;
     private final Stack<Snapshot> snapshots = new Stack<>();
     private final Random random = new Random();
+
     /**
-     * Constructor.
-     *
+     * Constructor that sets the mana cost for using Memento.
      */
     public Memento() {
         super(MANA_COST);
     }
 
+    /**
+     * Applies the effect of the Memento weapon art, which either saves the actor's current state
+     * or restores the most recent saved state.
+     *
+     * @param actor the actor using the weapon art
+     * @param target the target actor (not used in this weapon art)
+     * @param map the game map (not used in this weapon art)
+     * @return a message indicating the result of using Memento
+     */
     @Override
     public String applyEffect(Actor actor, Actor target, GameMap map) {
         MementoData mementoData = MementoManager.getMementoData(actor);
@@ -54,6 +71,13 @@ public class Memento extends WeaponArt{
         return actor + " uses Memento, but no state was restored";
     }
 
+    /**
+     * Describes the effect of the Memento weapon art.
+     *
+     * @param attacker the actor using the weapon art
+     * @param target the target actor (not used in this weapon art)
+     * @return a description of the Memento effect
+     */
     @Override
     public String effectDescription(Actor attacker, Actor target) {
         return " uses Memento";
