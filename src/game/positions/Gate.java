@@ -29,7 +29,7 @@ public class Gate extends Ground {
      * @param mapLocationMap HashMap for GameMap, Location to obtain what location the player should spawn on the given Map
      * @param name name of the gate
      */
-    public Gate(char displayChar, Map<GameMap,Location> mapLocationMap, String name) {
+    public Gate(char displayChar, Map<GameMap,Location> mapLocationMap, String  name) {
         super(displayChar, name);
         this.MAP_LOCATION_TO_MAP = mapLocationMap;
     }

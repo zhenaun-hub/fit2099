@@ -7,10 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
-import game.actors.enemies.FurnaceGolem;
-import game.actors.enemies.ManFly;
-import game.actors.enemies.Scarab;
-import game.actors.enemies.Spirit;
+import game.actors.enemies.*;
 import game.items.FlaskOfHealing;
 import game.items.FlaskOfRejuvenation;
 import game.items.ShadowtreeFragment;
@@ -90,32 +87,35 @@ public class Application {
                 "#######...#######"
         );
 
-        GameMap gameMap = new GameMap("Gravesite Plain", groundFactory, map);
-        GameMap gameMap2 = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
-        GameMap gameMap3 = new GameMap("Belurat, Sewers", groundFactory, map3);
-        GameMap gameMap4 = new GameMap("Stagefront", groundFactory, map4);
+        GameMap gravesitePlain = new GameMap("Gravesite Plain", groundFactory, map);
+        GameMap belurateTower = new GameMap("Belurat, Tower Settlement", groundFactory, map2);
+        GameMap beluratSewers = new GameMap("Belurat, Sewers", groundFactory, map3);
+        GameMap stageFront = new GameMap("Stagefront", groundFactory, map4);
 
         Map<GameMap, Location> mapToBeluratLocations = new HashMap<>();
-        mapToBeluratLocations.put(gameMap2,gameMap2.at(20,9));
-        mapToBeluratLocations.put(gameMap3,gameMap3.at(0,5));
+        mapToBeluratLocations.put(belurateTower,belurateTower.at(20,9));
+        mapToBeluratLocations.put(beluratSewers,beluratSewers.at(0,5));
 
         Map<GameMap, Location> mapToGraveSiteLocations = new HashMap<>();
-        mapToGraveSiteLocations.put(gameMap,gameMap.at(44,3));
-        
-        Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + gameMap2);
-        Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gameMap);
-        Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gameMap);
-        Gate gateToStagefront = new Gate ('H', mapToBeluratLocations, "Gate to " + gameMap4);
+        mapToGraveSiteLocations.put(gravesitePlain,gravesitePlain.at(44,3));
 
-        gameMap.at(7,4).setGround(gateToBelurat);
-        gameMap2.at(20,9).setGround(gateTowerGravesite);
-        gameMap3.at(0,5).setGround(gateSewersGravesite);
-        gameMap.at(10,4).setGround(gateToStagefront);
+        Map<GameMap, Location> mapToStageFront = new HashMap<>();
+        mapToStageFront.put(stageFront,stageFront.at(7,6));
         
-        world.addGameMap(gameMap);
-        world.addGameMap(gameMap2);
-        world.addGameMap(gameMap3);
-        world.addGameMap(gameMap4);
+        Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + belurateTower);
+        Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gravesitePlain);
+        Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gravesitePlain);
+        Gate gateToStagefront = new Gate ('H', mapToStageFront, "Gate to " + stageFront);
+
+        gravesitePlain.at(44,4).setGround(gateToBelurat);
+        belurateTower.at(20,9).setGround(gateTowerGravesite);
+        beluratSewers.at(0,5).setGround(gateSewersGravesite);
+        gravesitePlain.at(7,4).setGround(gateToStagefront);
+        
+        world.addGameMap(gravesitePlain);
+        world.addGameMap(belurateTower);
+        world.addGameMap(beluratSewers);
+        world.addGameMap(stageFront);
 
         Player player = new Player("Tarnished", '@', 150,100,5);
 
@@ -134,16 +134,16 @@ public class Application {
 
         // For the tower map
         for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(gameMap2.getXRange().max());
-            int y = random.nextInt(gameMap2.getYRange().max());
-            gameMap2.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
+            int x = random.nextInt(belurateTower.getXRange().max());
+            int y = random.nextInt(belurateTower.getYRange().max());
+            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
         }
 
         // For the sewer map
         for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(gameMap3.getXRange().max());
-            int y = random.nextInt(gameMap3.getYRange().max());
-            gameMap3.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
+            int x = random.nextInt(beluratSewers.getXRange().max());
+            int y = random.nextInt(beluratSewers.getYRange().max());
+            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
         }
 
 
@@ -158,22 +158,23 @@ public class Application {
         }
 
 
-        world.addPlayer(player, gameMap.at(7, 4));
+        world.addPlayer(player, gravesitePlain.at(7, 4));
 
-        gameMap.at(6,5).addItem(new FlaskOfHealing());
-        gameMap.at(8,5).addItem(new FlaskOfRejuvenation());
+        gravesitePlain.at(6,5).addItem(new FlaskOfHealing());
+        gravesitePlain.at(8,5).addItem(new FlaskOfRejuvenation());
 
-        gameMap.at(15,  8).addItem(new ShadowtreeFragment());
-        gameMap.at(20,  3).addItem(new ShadowtreeFragment());
-        gameMap.at(2,  5).addItem(new ShadowtreeFragment());
-        gameMap.at(30,  5).addItem(new ShadowtreeFragment());
-        gameMap.at(40,  5).addItem(new ShadowtreeFragment());
+        gravesitePlain.at(15,  8).addItem(new ShadowtreeFragment());
+        gravesitePlain.at(20,  3).addItem(new ShadowtreeFragment());
+        gravesitePlain.at(2,  5).addItem(new ShadowtreeFragment());
+        gravesitePlain.at(30,  5).addItem(new ShadowtreeFragment());
+        gravesitePlain.at(40,  5).addItem(new ShadowtreeFragment());
 
-        gameMap.at(6, 8).addItem(new ShortSword(new QuickStep()));
-        gameMap.at(8, 8).addItem(new GreatKnife(new LifeSteal()));
-        gameMap.at(9, 9).addItem(new GreatKnife(new QuickStep()));
+        gravesitePlain.at(6, 8).addItem(new ShortSword(new QuickStep()));
+        gravesitePlain.at(8, 8).addItem(new GreatKnife(new LifeSteal()));
+        gravesitePlain.at(9, 9).addItem(new GreatKnife(new QuickStep()));
 
-        gameMap.at(42, 4).addActor(new FurnaceGolem(player));
+        gravesitePlain.at(42, 4).addActor(new FurnaceGolem(player));
+        stageFront.at(7,2).addActor(new DivineBeastDancingLion(player));
         world.run();
     }
 }
