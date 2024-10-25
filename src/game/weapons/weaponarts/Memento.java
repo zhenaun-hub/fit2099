@@ -59,12 +59,12 @@ public class Memento extends WeaponArt{
         // 50% chance to save or restore
         if (random.nextBoolean()) {
             Snapshot snapshot = new Snapshot();
-            mementoData.saveState(actor, snapshot);
+            mementoData.saveState(actor, snapshot, map);
             snapshots.push(snapshot);
             return actor + " uses Memento to remember their current state.";
         } else if (!snapshots.isEmpty()) {
             Snapshot lastState = snapshots.pop();
-            mementoData.restoreState(actor, lastState);
+            mementoData.restoreState(actor, lastState, map);
             return actor + " uses Memento to restore their last remembered state.";
         }
 
