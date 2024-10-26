@@ -27,15 +27,11 @@ public class PlayerMementoData implements MementoData {
      * @param snapshot the snapshot to store the actor's state
      */
     @Override
-    public void saveState(Actor actor, Snapshot snapshot, GameMap map) {
+    public void saveState(Actor actor, Actor target, Snapshot snapshot, GameMap map) {
         if (actor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             snapshot.save("health", actor.getAttribute(BaseActorAttributes.HEALTH));
             snapshot.save("mana", actor.getAttribute(BaseActorAttributes.MANA));
             snapshot.save("strength", actor.getAttribute(PlayerStats.STRENGTH));
-
-            Location location = map.locationOf(actor);
-            snapshot.save("locationX", location.x());
-            snapshot.save("locationY", location.y());
         }
     }
 
@@ -47,7 +43,7 @@ public class PlayerMementoData implements MementoData {
      * @param snapshot the snapshot containing the saved state
      */
     @Override
-    public void restoreState(Actor actor, Snapshot snapshot, GameMap map) {
+    public void restoreState(Actor actor, Actor target, Snapshot snapshot, GameMap map) {
         if (actor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             Integer savedHealth = (Integer) snapshot.get("health");
             Integer savedMana = (Integer) snapshot.get("mana");
@@ -61,14 +57,6 @@ public class PlayerMementoData implements MementoData {
             }
             if (savedStrength != null) {
                 actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, savedStrength);
-            }
-
-            Integer savedLocationX = (Integer) snapshot.get("locationX");
-            Integer savedLocationY = (Integer) snapshot.get("locationY");
-            if (savedLocationX != null && savedLocationY != null) {
-                Location currentLocation = map.locationOf(actor);
-                currentLocation.map().moveActor(actor, currentLocation.map().at(savedLocationX, savedLocationY));
-                System.out.println("Moved " + currentLocation.map().at(savedLocationX, savedLocationY));
             }
         }
     }

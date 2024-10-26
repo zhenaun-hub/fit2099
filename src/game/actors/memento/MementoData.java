@@ -22,12 +22,12 @@ public interface MementoData {
      * @param actor the actor whose state is being saved
      * @param snapshot the snapshot to store the actor's state
      */
-    void saveState(Actor actor, Snapshot snapshot, GameMap map);
+    void saveState(Actor actor, Actor target, Snapshot snapshot, GameMap map);
     /**
      * Restores the state of the specified actor from the provided snapshot.
      *
      * @param actor the actor whose state is being restored
      * @param snapshot the snapshot containing the saved state
      */
-    void restoreState(Actor actor, Snapshot snapshot, GameMap map);
+    void restoreState(Actor actor, Actor target, Snapshot snapshot, GameMap map);
 }

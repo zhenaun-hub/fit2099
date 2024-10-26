@@ -53,18 +53,19 @@ public class Memento extends WeaponArt{
             return actor + " does not have enough health to use Memento.";
         }
 
-        // Deduct hp as cost for using memento
-        actor.hurt(REQUIRED_HEALTH);
-
         // 50% chance to save or restore
         if (random.nextBoolean()) {
             Snapshot snapshot = new Snapshot();
-            mementoData.saveState(actor, snapshot, map);
+            mementoData.saveState(actor, target, snapshot, map);
             snapshots.push(snapshot);
+            // Deduct hp as cost for using memento
+            actor.hurt(REQUIRED_HEALTH);
             return actor + " uses Memento to remember their current state.";
         } else if (!snapshots.isEmpty()) {
             Snapshot lastState = snapshots.pop();
-            mementoData.restoreState(actor, lastState, map);
+            mementoData.restoreState(actor, target, lastState, map);
+            // Deduct hp as cost for using memento
+            actor.hurt(REQUIRED_HEALTH);
             return actor + " uses Memento to restore their last remembered state.";
         }
 
