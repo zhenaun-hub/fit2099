@@ -104,6 +104,11 @@ public abstract class WeaponItem extends Item implements Weapon {
         target.hurt(Math.round(damage * damageMultiplier));
         result = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
+        // Apply attack effects (if any)
+        for (AttackEffect effect : attackEffects) {
+            effect.applyEffect(attacker, target, map);
+        }
+
         if (weaponArt != null) {
             result += "\n" + weaponArt.applyEffect(attacker, target, map);
         }

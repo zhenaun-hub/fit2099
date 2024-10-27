@@ -7,10 +7,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
+import game.actors.SuspiciousTrader;
 import game.actors.enemies.*;
-import game.items.FlaskOfHealing;
-import game.items.FlaskOfRejuvenation;
-import game.items.ShadowtreeFragment;
+import game.items.*;
 import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
@@ -132,19 +131,20 @@ public class Application {
 
         Random random = new Random();
 
-        // For the tower map
-        for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(belurateTower.getXRange().max());
-            int y = random.nextInt(belurateTower.getYRange().max());
-            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
-        }
-
-        // For the sewer map
-        for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(beluratSewers.getXRange().max());
-            int y = random.nextInt(beluratSewers.getYRange().max());
-            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
-        }
+        //Commented out for testing A3
+//        // For the tower map
+//        for (int i = 0; i < numberOfGraveyards; i++) {
+//            int x = random.nextInt(belurateTower.getXRange().max());
+//            int y = random.nextInt(belurateTower.getYRange().max());
+//            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
+//        }
+//
+//        // For the sewer map
+//        for (int i = 0; i < numberOfGraveyards; i++) {
+//            int x = random.nextInt(beluratSewers.getXRange().max());
+//            int y = random.nextInt(beluratSewers.getYRange().max());
+//            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
+//        }
 
 
         // BEHOLD, ELDEN THING!
@@ -175,6 +175,15 @@ public class Application {
 
         gravesitePlain.at(42, 4).addActor(new FurnaceGolem(player));
         stageFront.at(7,2).addActor(new DivineBeastDancingLion(player));
+
+
+        //for testing A3 Req 2
+        player.addItemToInventory(new RemembranceOfFurnaceGolem());
+        player.addItemToInventory(new RemembranceOfDancingLion());
+
+        // Add the Suspicious Trader inside the small shack where the player starts
+        gravesitePlain.at(6, 4).addActor(new SuspiciousTrader());
+
         world.run();
     }
 }
