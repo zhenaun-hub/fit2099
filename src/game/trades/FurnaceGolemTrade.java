@@ -2,6 +2,7 @@ package game.trades;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import game.actors.effects.HealingEffect;
+import game.weapons.FurnaceEngine;
 
 public class FurnaceGolemTrade implements Trade {
     @Override
