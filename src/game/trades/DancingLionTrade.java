@@ -3,6 +3,7 @@ package game.trades;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import game.weapons.DivineBeastHead;
 
 public class DancingLionTrade implements Trade {
     @Override

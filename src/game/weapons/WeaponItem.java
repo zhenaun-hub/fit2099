@@ -13,6 +13,8 @@ import game.actors.PlayerStats;
 import game.actors.Status;
 import game.weapons.weaponarts.WeaponArt;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -31,6 +33,8 @@ public abstract class WeaponItem extends Item implements Weapon {
     private final String verb;
     private float damageMultiplier;
     private WeaponArt weaponArt;
+    private List<AttackEffect> attackEffects = new ArrayList<>();
+
 
     /**
      * Constructor.
@@ -105,5 +109,10 @@ public abstract class WeaponItem extends Item implements Weapon {
         }
 
         return result;
+    }
+
+
+    public void addAttackEffect(AttackEffect effect) {
+        attackEffects.add(effect);
     }
 }
