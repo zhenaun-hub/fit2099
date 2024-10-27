@@ -4,12 +4,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import game.actors.PlayerStats;
 import game.actors.Snapshot;
 import game.actors.Status;
-
-import java.util.Map;
 
 /**
  * Implementation of MementoData that handles saving and restoring state for player characters.
@@ -50,13 +47,19 @@ public class PlayerMementoData implements MementoData {
             Integer savedStrength = (Integer) snapshot.get("strength");
 
             if (savedHealth != null) {
-                actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, savedHealth);
+                int maxHealth = actor.getAttributeMaximum(BaseActorAttributes.HEALTH);
+                int restoredHealth = Math.min(maxHealth, savedHealth);
+                actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, restoredHealth);
             }
             if (savedMana != null) {
-                actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.UPDATE, savedMana);
+                int maxMana = actor.getAttributeMaximum(BaseActorAttributes.MANA);
+                int restoredMana = Math.min(maxMana, savedMana);
+                actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.UPDATE, restoredMana);
             }
             if (savedStrength != null) {
-                actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, savedStrength);
+                int maxStrength = actor.getAttributeMaximum(PlayerStats.STRENGTH);
+                int restoredStrength = Math.min(maxStrength, savedStrength);
+                actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, restoredStrength);
             }
         }
     }
