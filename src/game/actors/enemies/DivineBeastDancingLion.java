@@ -7,6 +7,7 @@ import game.actors.Targetable;
 import game.actors.behaviours.AttackBehaviour;
 import game.actors.behaviours.FollowBehaviour;
 import game.positions.Gate;
+import game.items.RemembranceOfDancingLion;
 import game.weapons.DivineBeastDancingLionBite;
 /**
  * Class that represents a DivineBeastDancingLion boss
@@ -47,6 +48,8 @@ public class DivineBeastDancingLion extends Enemy {
     public String unconscious(Actor actor, GameMap map) {
         Location currentLocation = map.locationOf(this);
         currentLocation.setGround(gate);
+        currentLocation.addItem(new RemembranceOfDancingLion());
+
 
         return super.unconscious(actor, map);
     }

@@ -7,10 +7,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
+import game.actors.SuspiciousTrader;
 import game.actors.enemies.*;
-import game.items.FlaskOfHealing;
-import game.items.FlaskOfRejuvenation;
-import game.items.ShadowtreeFragment;
+import game.items.*;
 import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
@@ -104,7 +103,7 @@ public class Application {
 
         Map<GameMap, Location> mapToBeluratTowerNorth = new HashMap<>();
         mapToBeluratTowerNorth.put(belurateTower,belurateTower.at(21,0));
-        
+
         Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + belurateTower);
         Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gravesitePlain);
         Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gravesitePlain);
@@ -179,6 +178,16 @@ public class Application {
 
         gravesitePlain.at(42, 4).addActor(new FurnaceGolem(player));
         stageFront.at(7,2).addActor(new DivineBeastDancingLion(player, gateToBeluratTowerNorth));
+
+
+
+
+        //for testing A3 Req 2
+        player.addItemToInventory(new RemembranceOfFurnaceGolem());
+        player.addItemToInventory(new RemembranceOfDancingLion());
+
+        // Add the Suspicious Trader inside the small shack where the player starts
+        gravesitePlain.at(6, 4).addActor(new SuspiciousTrader());
 
         world.run();
     }
