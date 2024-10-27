@@ -2,10 +2,8 @@ package game.weapons.divinepowers;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.items.DropAction;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.positions.Surface;
 
@@ -17,8 +15,8 @@ public class DivineFrost implements DivinePower{
     private final Display display = new Display();
 
     @Override
-    public String applyPower(Actor actor, Actor target, GameMap map) {
-        System.out.println("Divine frost 1");
+    public void applyPower(Actor actor, Actor target, GameMap map) {
+        display.println(powerDescription());
         Location targetLocation = map.locationOf(target);
         if (isGroundWater(targetLocation)) {
             List<Item> targetInventory = new ArrayList<>(target.getItemInventory());
@@ -28,9 +26,8 @@ public class DivineFrost implements DivinePower{
             }
             display.println(target + " has slipped and dropped all their items!");
         } else {
-            display.println(target + " is not standing on water." + NAME + " has no effect!");
+            display.println(target + " is not standing on water. " + NAME + " has no effect!");
         }
-        return "null";
     }
 
     @Override
@@ -38,10 +35,6 @@ public class DivineFrost implements DivinePower{
         return new DivineWind();
     }
 
-    @Override
-    public String powerDescription(Actor attacker) {
-        return NAME + " was used.";
-    }
 
     @Override
     public String getName() {
@@ -52,4 +45,12 @@ public class DivineFrost implements DivinePower{
         return location.getGround().hasCapability(Surface.WATER);
     }
 
+    @Override
+    public String powerDescription() {
+        return "The air turns bitter, and the land shudders beneath an ancient cold. " +
+                "Frost grips all in its chilling embrace. " +
+                "The cold seizes the water beneath, and the ground betrays your footing.";
+
+
+    }
 }

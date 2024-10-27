@@ -23,10 +23,6 @@ public class DivinePowerManager {
         }
     }
 
-    public String getCurrentPowerName() {
-        return currentPower.getName();
-    }
-
     public void setCurrentPower(DivinePower currentPower) {
         this.currentPower = currentPower;
     }

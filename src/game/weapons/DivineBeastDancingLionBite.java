@@ -19,10 +19,8 @@ public class DivineBeastDancingLionBite extends EffectIntrinsicWeapon{
 
     }
 
-
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        DIVINE_POWER_MANAGER.getCurrentPowerName();
         DIVINE_POWER_MANAGER.activatePower(attacker, target, map);
         return super.attack(attacker, target, map);
     }
