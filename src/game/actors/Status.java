@@ -15,4 +15,5 @@ public enum Status {
     FIRE_RESISTANT,
     POISON_RESISTANT,
     CANNOT_ENTER_FLOOR,
+    FRIENDLY
 }
