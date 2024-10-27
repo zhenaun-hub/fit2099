@@ -5,8 +5,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 public interface DivinePower {
 
-    void applyPower (Actor actor, GameMap map);
+    String applyPower (Actor actor, Actor target, GameMap map);
     DivinePower transition();
+    String powerDescription(Actor attacker);
+    String getName();
 
 
 
