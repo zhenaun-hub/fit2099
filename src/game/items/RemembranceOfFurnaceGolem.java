@@ -16,11 +16,11 @@ public class RemembranceOfFurnaceGolem extends Remembrance {
      * @param actor The actor trading the remembrance.
      */
     @Override
-    public void applyTradeEffects(Actor actor) {
+    public void onTrade(Actor actor) {
         // Apply healing over time effect equivalent to Crimson Tear
         actor.addStatusEffect(new HealingEffect(30, 5));
 
         // Add Furnace Engine to inventory
-        //actor.addItemToInventory(new FurnaceEngine());
+        actor.addItemToInventory(new FurnaceEngine());
     }
 }
