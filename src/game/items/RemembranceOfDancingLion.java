@@ -1,21 +1,10 @@
 package game.items;
 
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 
 public class RemembranceOfDancingLion extends Remembrance {
     public RemembranceOfDancingLion() {
         super("Remembrance of the Dancing Lion");
+        this.addCapability(ItemCapability.TRADEABLE);
     }
 
-    @Override
-    public void onTrade(Actor actor) {
-        // Increase max health and mana
-        actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 50);
-        actor.modifyAttributeMaximum(BaseActorAttributes.MANA, ActorAttributeOperations.INCREASE, 100);
-
-        // Add Divine Beast Head to inventory
-        actor.addItemToInventory(new DivineBeastHead());
-    }
 }
