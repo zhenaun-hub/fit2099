@@ -21,7 +21,7 @@ import java.util.Random;
  *
  * Created by:
  * @author Adrian Kristanto
- * Modified by: James Lay
+ * Modified by: James Lay, Noah Rodriguez
  *
  */
 public class Puddle extends ConsumableGround {
@@ -32,6 +32,7 @@ public class Puddle extends ConsumableGround {
     /**
      * Constructor for the Puddle class.
      * Initialises the puddle with a specific name and display character.
+     * Add capability of surface water
      */
     public Puddle() {
         super("Puddle", '~');

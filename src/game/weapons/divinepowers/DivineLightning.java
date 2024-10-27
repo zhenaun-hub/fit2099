@@ -9,6 +9,11 @@ import game.positions.Surface;
 
 import java.util.Random;
 
+/**
+ * Class that represents a Divine Lightning Power
+ * Created by:
+ * @author Noah Rodriguez
+ */
 public class DivineLightning implements DivinePower{
     private final String NAME = "Divine Lightning";
     private final Random random = new Random();
@@ -16,6 +21,14 @@ public class DivineLightning implements DivinePower{
     private final int DAMAGE_MULTIPLIER = 2;
     private final Display display = new Display();
 
+    /**
+     * Hurt any actor in the locations around the actor,
+     * if the ground is water then do double the damage
+     *
+     * @param actor - actor using the divine power
+     * @param target - actor using the divine power on
+     * @param map - map of where the actor is
+     */
     @Override
     public void applyPower(Actor actor, Actor target, GameMap map) {
         Location attackerLocation = map.locationOf(actor);
@@ -35,6 +48,12 @@ public class DivineLightning implements DivinePower{
         }
     }
 
+    /**
+     * 40% chance to transition to Divine Frost power,
+     * 40% chance to transition to Divine Wind power,
+     * 20% chance to stay on Divine Lightning power
+     * @return
+     */
     @Override
     public DivinePower transition() {
         double chance = random.nextDouble();
@@ -47,11 +66,19 @@ public class DivineLightning implements DivinePower{
         }
     }
 
+    /**
+     * Return name of Divine Lightning
+     * @return
+     */
     @Override
     public String getName() {
         return NAME;
     }
 
+    /**
+     * Return long description of this Divine power
+     * @return
+     */
     @Override
     public String powerDescription() {
        return "Lightning courses through the earth and sky." +
