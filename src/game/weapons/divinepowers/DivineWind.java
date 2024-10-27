@@ -1,6 +1,7 @@
 package game.weapons.divinepowers;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -11,11 +12,10 @@ import java.util.Random;
 public class DivineWind implements DivinePower {
     private Random random = new Random();
     private final String NAME = "Divine Wind";
-
+    private final Display display = new Display();
 
     @Override
-    public String applyPower(Actor actor, Actor target, GameMap map) {
-        System.out.println("Divine wind 1");
+    public void applyPower(Actor actor, Actor target, GameMap map) {
         Random random = new Random();
         ArrayList<Exit> possibleExits = new ArrayList<>();
 
@@ -30,14 +30,10 @@ public class DivineWind implements DivinePower {
             Exit selectedExit = possibleExits.get(random.nextInt(possibleExits.size()));
             Location destination = selectedExit.getDestination();
             String direction = destination.toString();
-
             map.moveActor(target, destination);
-            return powerDescription(actor) + direction;
+            display.println(powerDescription());
+            display.println(actor + " has been flown to " + direction );
         }
-        else {
-            return null;
-        }
-
     }
 
     @Override
@@ -51,13 +47,14 @@ public class DivineWind implements DivinePower {
     }
 
     @Override
-    public String powerDescription(Actor attacker) {
-        return NAME +" was used";
+    public String getName() {
+        return NAME;
     }
 
     @Override
-    public String getName() {
-        return NAME;
+    public String powerDescription() {
+        return "The wind howl and rage, lifting you like a leaf in the storm.";
+
     }
 
 }

@@ -100,11 +100,15 @@ public class Application {
 
         Map<GameMap, Location> mapToStageFront = new HashMap<>();
         mapToStageFront.put(stageFront,stageFront.at(7,6));
-        
+
+        Map<GameMap, Location> mapToBeluratTowerNorth = new HashMap<>();
+        mapToBeluratTowerNorth.put(belurateTower,belurateTower.at(21,0));
+
         Gate gateToBelurat = new Gate('H', mapToBeluratLocations, "Gate to " + belurateTower);
         Gate gateTowerGravesite = new Gate('H',mapToGraveSiteLocations, "Gate to " + gravesitePlain);
         Gate gateSewersGravesite = new Gate('H', mapToGraveSiteLocations, "Gate to " + gravesitePlain);
         Gate gateToStagefront = new Gate ('H', mapToStageFront, "Gate to " + stageFront);
+        Gate gateToBeluratTowerNorth = new Gate('H',mapToBeluratTowerNorth, "Gate to " + belurateTower);
 
         gravesitePlain.at(44,4).setGround(gateToBelurat);
         belurateTower.at(20,9).setGround(gateTowerGravesite);
@@ -131,20 +135,19 @@ public class Application {
 
         Random random = new Random();
 
-        //Commented out for testing A3
-//        // For the tower map
-//        for (int i = 0; i < numberOfGraveyards; i++) {
-//            int x = random.nextInt(belurateTower.getXRange().max());
-//            int y = random.nextInt(belurateTower.getYRange().max());
-//            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
-//        }
-//
-//        // For the sewer map
-//        for (int i = 0; i < numberOfGraveyards; i++) {
-//            int x = random.nextInt(beluratSewers.getXRange().max());
-//            int y = random.nextInt(beluratSewers.getYRange().max());
-//            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
-//        }
+        // For the tower map
+        for (int i = 0; i < numberOfGraveyards; i++) {
+            int x = random.nextInt(belurateTower.getXRange().max());
+            int y = random.nextInt(belurateTower.getYRange().max());
+            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
+        }
+
+        // For the sewer map
+        for (int i = 0; i < numberOfGraveyards; i++) {
+            int x = random.nextInt(beluratSewers.getXRange().max());
+            int y = random.nextInt(beluratSewers.getYRange().max());
+            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
+        }
 
 
         // BEHOLD, ELDEN THING!
@@ -174,7 +177,9 @@ public class Application {
         gravesitePlain.at(9, 9).addItem(new GreatKnife(new QuickStep()));
 
         gravesitePlain.at(42, 4).addActor(new FurnaceGolem(player));
-        stageFront.at(7,2).addActor(new DivineBeastDancingLion(player));
+        stageFront.at(7,2).addActor(new DivineBeastDancingLion(player, gateToBeluratTowerNorth));
+
+
 
 
         //for testing A3 Req 2

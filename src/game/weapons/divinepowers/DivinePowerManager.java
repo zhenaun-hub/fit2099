@@ -12,11 +12,6 @@ public class DivinePowerManager {
     private final Display display = new Display();
     private Random random = new Random();
 
-
-    public DivinePowerManager() {
-        this.currentPower = new DivineWind();
-    }
-
     public void activatePower(Actor attacker, Actor target, GameMap map){
         currentPower.applyPower(attacker, target, map);
         double chance = random.nextDouble();
@@ -28,9 +23,7 @@ public class DivinePowerManager {
         }
     }
 
-    public String getCurrentPowerName() {
-        return currentPower.getName();
+    public void setCurrentPower(DivinePower currentPower) {
+        this.currentPower = currentPower;
     }
-
-
 }

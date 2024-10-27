@@ -1,6 +1,7 @@
 package game.weapons.divinepowers;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -13,10 +14,10 @@ public class DivineLightning implements DivinePower{
     private final Random random = new Random();
     private final int BASE_DAMAGE = 50;
     private final int DAMAGE_MULTIPLIER = 2;
+    private final Display display = new Display();
 
     @Override
-    public String applyPower(Actor actor, Actor target, GameMap map) {
-        System.out.println("Using Divine Lightning");
+    public void applyPower(Actor actor, Actor target, GameMap map) {
         Location attackerLocation = map.locationOf(actor);
         for (Exit exit : attackerLocation.getExits()) {
             Location surroundingLocation = exit.getDestination();
@@ -28,11 +29,10 @@ public class DivineLightning implements DivinePower{
                     damage *= DAMAGE_MULTIPLIER;
                 }
                 surroundingActor.hurt(damage);
-                System.out.println(surroundingActor + "was hurt by " + getName() + " for " + damage + " damage!");
-                return surroundingActor + "was hurt by " + getName() + " for " + damage + " damage!";
+                display.println(powerDescription());
+                display.println(surroundingActor + "was hurt by " + getName() + " for " + damage + " damage!");
             }
         }
-        return "";
     }
 
     @Override
@@ -48,13 +48,17 @@ public class DivineLightning implements DivinePower{
     }
 
     @Override
-    public String powerDescription(Actor attacker) {
-        return "";
+    public String getName() {
+        return NAME;
     }
 
     @Override
-    public String getName() {
-        return NAME;
+    public String powerDescription() {
+       return "Lightning courses through the earth and sky." +
+               " Beware the future of the tempest, for none shall escape its wrath! " +
+               "The storm calms, but the tempest's fury remains latent, waiting to strike."
+               ;
+
     }
 
     private Boolean isGroundWater(Location location) {
