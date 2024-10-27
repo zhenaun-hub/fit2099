@@ -52,4 +52,5 @@ public class DivinePowerManager {
     public void setCurrentPower(DivinePower currentPower) {
         this.currentPower = currentPower;
     }
+
 }

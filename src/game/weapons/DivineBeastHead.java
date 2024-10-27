@@ -6,29 +6,23 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actors.Status;
+import game.weapons.divinepowers.DivineWind;
 
 /**
  * Represents the Divine Beast Head weapon.
  */
 public class DivineBeastHead extends WeaponItem {
-    private DivinePowerWeaponEffect divinePowerEffect;
+    private final DivinePowerWeaponEffect divinePowerEffect;
+    private final DivineWind divineWind = new DivineWind();
 
     /**
      * Constructor for Divine Beast Head.
      */
     public DivineBeastHead() {
         super("Divine Beast Head", '$', 150, "bites", 30);
-        this.divinePowerEffect = new DivinePowerWeaponEffect();
+        this.divinePowerEffect = new DivinePowerWeaponEffect(divineWind);
         // Add the divine power effect to the weapon
         this.addAttackEffect(divinePowerEffect);
-    }
-
-    /**
-     * Gets the name of the current divine power.
-     * @return The current divine power name.
-     */
-    public String getCurrentDivinePowerName() {
-        return divinePowerEffect.getCurrentPowerName();
     }
 
     /**
