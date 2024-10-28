@@ -6,4 +6,5 @@ package game.actors;
  */
 public enum Ability {
     CAN_WIELD_WEAPON,
+    CAN_USE_SUMMON,
 }
