@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  */
 public abstract class WeaponArt {
 
-    private final int manaCost;
+    private final int MANA_COST;
 
     /**
      * Constructor.
@@ -20,7 +20,7 @@ public abstract class WeaponArt {
      * @param manaCost the mana cost of the weapon art
      */
     public WeaponArt(int manaCost) {
-        this.manaCost = manaCost;
+        this.MANA_COST = manaCost;
     }
 
     /**
@@ -29,7 +29,7 @@ public abstract class WeaponArt {
      * @return the mana cost of the weapon art
      */
     public int getManaCost() {
-        return manaCost;
+        return MANA_COST;
     }
 
     /**
