@@ -12,6 +12,4 @@ public class BlackKnifeTicheSpirit extends SpiritAshes{
         super(NAME, DISPLAY_CHAR, HIT_POINTS, owner);
         this.setIntrinsicWeapon(new BlackKnife());
     }
-
-
 }
