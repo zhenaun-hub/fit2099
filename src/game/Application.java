@@ -186,9 +186,9 @@ public class Application {
 
 
 
-        //for testing A3 Req 2
-        player.addItemToInventory(new RemembranceOfFurnaceGolem());
-        player.addItemToInventory(new RemembranceOfDancingLion());
+//        //for testing A3 Req 2
+//        player.addItemToInventory(new RemembranceOfFurnaceGolem());
+//        player.addItemToInventory(new RemembranceOfDancingLion());
 
         // Add the Suspicious Trader inside the small shack where the player starts
         gravesitePlain.at(6, 4).addActor(new SuspiciousTrader());
