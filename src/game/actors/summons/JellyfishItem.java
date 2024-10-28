@@ -3,7 +3,6 @@ package game.actors.summons;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -26,7 +25,6 @@ public class JellyfishItem extends SpiritItem {
 
     @Override
     public void summon(Actor actor, GameMap map) {
-        Display display = new Display();
         if (actor.getAttribute(BaseActorAttributes.MANA) >= getManaCost()) {
 
 
@@ -41,11 +39,6 @@ public class JellyfishItem extends SpiritItem {
                         break;
                     }
                 }
-
-        } else {
-            display.println("You do not have enough mana to use that ability!");
         }
     }
-
-
 }

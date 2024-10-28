@@ -24,9 +24,7 @@ public class BlackKnifeTicheItem extends SpiritItem {
 
     @Override
     public void summon(Actor actor, GameMap map) {
-        Display display = new Display();
         if (actor.getAttribute(BaseActorAttributes.MANA) >= getManaCost()) {
-
 
             actor.modifyAttribute(BaseActorAttributes.MANA, ActorAttributeOperations.DECREASE, getManaCost());
 
@@ -39,9 +37,6 @@ public class BlackKnifeTicheItem extends SpiritItem {
                     break;
                 }
             }
-
-        } else {
-            display.println("You do not have enough mana to use that ability!");
         }
     }
 }
