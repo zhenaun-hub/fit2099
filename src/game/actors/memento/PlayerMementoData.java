@@ -18,8 +18,6 @@ import java.util.logging.Logger;
  * @author James Lay
  */
 public class PlayerMementoData implements MementoData {
-    // For debugging purposes
-    private static final Logger logger = Logger.getLogger(PlayerMementoData.class.getName());
 
     /**
      * Saves the state of the player (hostile actor) to the provided snapshot.
@@ -34,7 +32,6 @@ public class PlayerMementoData implements MementoData {
             snapshot.save("health", actor.getAttribute(BaseActorAttributes.HEALTH));
             snapshot.save("mana", actor.getAttribute(BaseActorAttributes.MANA));
             snapshot.save("strength", actor.getAttribute(PlayerStats.STRENGTH));
-            logger.info(actor + " state saved: " + snapshot.toString());
         }
     }
 
@@ -68,7 +65,6 @@ public class PlayerMementoData implements MementoData {
                 int restoredStrength = Math.min(maxStrength, savedStrength);
                 actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, restoredStrength);
             }
-            logger.info(actor + " state restored: " + snapshot.toString());
 
         }
     }
