@@ -9,4 +9,6 @@ public interface Summonable {
 
     String getName();
 
+    int getManaCost();
+
 }
