@@ -43,14 +43,15 @@ public class Memento extends WeaponArt{
      */
     @Override
     public String applyEffect(Actor actor, Actor target, GameMap map) {
+        // Ensure actor has enough hp to use weapon art
+        if (actor.getAttribute(BaseActorAttributes.HEALTH) <= REQUIRED_HEALTH) {
+            return actor + " does not have enough health to use Memento.";
+        }
+
         MementoData mementoData = MementoManager.getMementoData(actor);
 
         if (mementoData == null) {
             return actor + " cannot use Memento.";
-        }
-        // Ensure actor has enough hp to use weapon art
-        if (actor.getAttribute(BaseActorAttributes.HEALTH) <= REQUIRED_HEALTH) {
-            return actor + " does not have enough health to use Memento.";
         }
 
         // 50% chance to save or restore
