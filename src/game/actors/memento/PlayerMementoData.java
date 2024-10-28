@@ -8,6 +8,8 @@ import game.actors.PlayerStats;
 import game.actors.Snapshot;
 import game.actors.Status;
 
+import java.util.logging.Logger;
+
 /**
  * Implementation of MementoData that handles saving and restoring state for player characters.
  * Specifically designed to store attributes such as health, mana, and strength for hostile actors.
@@ -16,6 +18,7 @@ import game.actors.Status;
  * @author James Lay
  */
 public class PlayerMementoData implements MementoData {
+
     /**
      * Saves the state of the player (hostile actor) to the provided snapshot.
      * Stores health, mana, and strength attributes.
@@ -48,6 +51,7 @@ public class PlayerMementoData implements MementoData {
 
             if (savedHealth != null) {
                 int maxHealth = actor.getAttributeMaximum(BaseActorAttributes.HEALTH);
+                // Ensure restore is not > max
                 int restoredHealth = Math.min(maxHealth, savedHealth);
                 actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, restoredHealth);
             }
@@ -61,6 +65,7 @@ public class PlayerMementoData implements MementoData {
                 int restoredStrength = Math.min(maxStrength, savedStrength);
                 actor.modifyAttribute(PlayerStats.STRENGTH, ActorAttributeOperations.UPDATE, restoredStrength);
             }
+
         }
     }
 }
