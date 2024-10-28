@@ -8,14 +8,28 @@ import game.actors.Ability;
 import game.actors.Status;
 import game.actors.summons.Summonable;
 
-
+/**
+ * An action that allows an actor to summon a spirit.
+ * @see Summonable
+ * @author iama0001
+ */
 public class SummonAction extends Action {
     private final Summonable summonable;
 
+    /**
+     * Constructor.
+     * @param summonable The summonable to be summoned.
+     */
     public SummonAction(Summonable summonable) {
         this.summonable = summonable;
     }
 
+    /**
+     * Executes the action of summoning the spirit.
+     * @param actor The actor that is summoning the spirit.
+     * @param map The map that the actor is on.
+     * @return A string describing the result of the action.
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
 
@@ -31,6 +45,11 @@ public class SummonAction extends Action {
         return "You do not have enough mana to use that ability!";
     }
 
+    /**
+     * Returns a string describing the action.
+     * @param actor The actor that is summoning the spirit.
+     * @return A string describing the action.
+     */
     @Override
     public String menuDescription(Actor actor) {
         return actor + " summons " + summonable.getName() + " spirit";
