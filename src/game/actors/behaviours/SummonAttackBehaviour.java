@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
-import game.actors.Targetable;
 import game.utilities.Utility;
 
 public class SummonAttackBehaviour implements Behaviour {
