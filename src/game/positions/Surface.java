@@ -6,5 +6,6 @@ package game.positions;
  * @author James Lay
  */
 public enum Surface {
-    BURNABLE
+    BURNABLE,
+    WATER
 }

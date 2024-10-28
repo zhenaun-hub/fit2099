@@ -16,6 +16,7 @@ public class PoisonSwamp extends Ground {
 
     private static final int POISON_DAMAGE = 5;
     private static final int POISON_DURATION = 3;
+    private static final String POISON_SWAMP_NAME = "Poison Swamp";
 
     /**
      * Constructor for the PoisonSwamp class.
@@ -38,7 +39,7 @@ public class PoisonSwamp extends Ground {
         if (location.containsAnActor()) {
             Actor actor = location.getActor();
             if (!actor.hasCapability(Status.POISON_RESISTANT)) {
-                PoisonEffect poisonEffect = new PoisonEffect(POISON_DAMAGE,POISON_DURATION,"Poison Swamp");
+                PoisonEffect poisonEffect = new PoisonEffect(POISON_DAMAGE,POISON_DURATION,POISON_SWAMP_NAME);
                 actor.addStatusEffect(poisonEffect);
             }
 

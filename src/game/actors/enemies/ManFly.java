@@ -33,7 +33,6 @@ public class ManFly extends Enemy {
         // Define behaviors
         this.addBehaviour(1, new AttackBehaviour(target));
         this.addBehaviour(2, new FollowBehaviour(target));
-        this.addBehaviour(999, new WanderBehaviour());
 
         // Man-flies cannot enter floor tiles
         this.addCapability(Status.CANNOT_ENTER_FLOOR);

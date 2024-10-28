@@ -1,15 +1,11 @@
 package game.positions;
 
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.MapChangeAction;
-import java.util.HashSet;
-
-
-import java.util.ArrayList;
 import java.util.Map;
 
 /**
@@ -29,7 +25,7 @@ public class Gate extends Ground {
      * @param mapLocationMap HashMap for GameMap, Location to obtain what location the player should spawn on the given Map
      * @param name name of the gate
      */
-    public Gate(char displayChar, Map<GameMap,Location> mapLocationMap, String name) {
+    public Gate(char displayChar, Map<GameMap,Location> mapLocationMap, String  name) {
         super(displayChar, name);
         this.MAP_LOCATION_TO_MAP = mapLocationMap;
     }
@@ -49,8 +45,9 @@ public class Gate extends Ground {
         ActionList actions = new ActionList();
         for(Map.Entry<GameMap,Location> entry : MAP_LOCATION_TO_MAP.entrySet()) {
             GameMap map = entry.getKey();
+            String description = "to " + map.toString();
             Location newLocation = entry.getValue();
-            actions.add(new MapChangeAction(map, newLocation));
+            actions.add(new MoveActorAction(newLocation,description));
 
         }
 

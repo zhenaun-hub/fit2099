@@ -13,6 +13,8 @@ import game.actors.PlayerStats;
 import game.actors.Status;
 import game.weapons.weaponarts.WeaponArt;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -31,6 +33,8 @@ public abstract class WeaponItem extends Item implements Weapon {
     private final String verb;
     private float damageMultiplier;
     private WeaponArt weaponArt;
+    private List<AttackEffect> attackEffects = new ArrayList<>();
+
 
     /**
      * Constructor.
@@ -100,10 +104,20 @@ public abstract class WeaponItem extends Item implements Weapon {
         target.hurt(Math.round(damage * damageMultiplier));
         result = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
+        // Apply attack effects (if any)
+        for (AttackEffect effect : attackEffects) {
+            effect.applyEffect(attacker, target, map);
+        }
+
         if (weaponArt != null) {
             result += "\n" + weaponArt.applyEffect(attacker, target, map);
         }
 
         return result;
+    }
+
+
+    public void addAttackEffect(AttackEffect effect) {
+        attackEffects.add(effect);
     }
 }
