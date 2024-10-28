@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.AttackAction;
@@ -39,6 +40,10 @@ public abstract class Enemy extends Actor {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.HOSTILE_TO_PLAYER);
         this.addCapability(Status.CANNOT_ENTER_FLOOR);
+
+        if (this.getAttributeMaximum(BaseActorAttributes.HEALTH) >= 1000){
+            this.addCapability(Status.PLAYER_CAN_SUMMON);
+        }
 
         this.addBehaviour(999, new WanderBehaviour());
     }

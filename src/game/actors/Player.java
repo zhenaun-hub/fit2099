@@ -43,6 +43,7 @@ public class Player extends Actor implements Targetable {
         this.addAttribute(PlayerStats.STRENGTH, new BaseActorAttribute(strength));
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.CAN_WIELD_WEAPON);
+        this.addCapability(Ability.CAN_USE_SUMMON);
         this.setIntrinsicWeapon(new BareFist());
         MementoManager.registerMementoData(this, new PlayerMementoData());
     }
@@ -75,7 +76,6 @@ public class Player extends Actor implements Targetable {
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
-
 
         // return/print the console menu
         Menu menu = new Menu(actions);

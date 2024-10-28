@@ -9,6 +9,13 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.actors.SuspiciousTrader;
 import game.actors.enemies.*;
+import game.actors.summons.*;
+import game.actors.summons.summonitems.BlackKnifeTicheItem;
+import game.actors.summons.summonitems.JellyfishItem;
+import game.actors.summons.summonitems.WolfItem;
+import game.items.FlaskOfHealing;
+import game.items.FlaskOfRejuvenation;
+import game.items.ShadowtreeFragment;
 import game.items.*;
 import game.positions.*;
 import game.weapons.GreatKnife;
@@ -115,7 +122,7 @@ public class Application {
         gravesitePlain.at(44,4).setGround(gateToBelurat);
         belurateTower.at(20,9).setGround(gateTowerGravesite);
         beluratSewers.at(0,5).setGround(gateSewersGravesite);
-        gravesitePlain.at(7,4).setGround(gateToStagefront);
+        belurateTower.at(21,0).setGround(gateToStagefront);
         
         world.addGameMap(gravesitePlain);
         world.addGameMap(belurateTower);
@@ -131,6 +138,18 @@ public class Application {
         Supplier<Actor> manFlySupplier = () -> new ManFly(player);
         double sewerSpawnChance = 0.15; // 15% chance
 
+        // Create 3 different instances of spirit summon items
+        Supplier<Actor> wolfSupplier = () -> new WolfSpirit(player);
+        WolfItem wolfItem = new WolfItem(wolfSupplier);
+        gravesitePlain.at(8, 7).addItem(wolfItem);
+
+        Supplier<Actor> jellyfishSupplier = () -> new JellyfishSpirit(player);
+        JellyfishItem jellyfishItem = new JellyfishItem(jellyfishSupplier);
+        gravesitePlain.at(10, 8).addItem(jellyfishItem);
+
+        Supplier<Actor> blackKnifeTicheSupplier = () -> new BlackKnifeTicheSpirit(player);
+        BlackKnifeTicheItem blackKnifeTicheItem = new BlackKnifeTicheItem(blackKnifeTicheSupplier);
+        gravesitePlain.at(12, 9).addItem(blackKnifeTicheItem);
 
         // Number of graveyards to place
         int numberOfGraveyards = 5; // Adjust as needed
