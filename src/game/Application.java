@@ -176,6 +176,8 @@ public class Application {
         gravesitePlain.at(6, 8).addItem(new ShortSword(new QuickStep()));
         gravesitePlain.at(8, 8).addItem(new GreatKnife(new LifeSteal()));
         gravesitePlain.at(9, 9).addItem(new GreatKnife(new QuickStep()));
+        gravesitePlain.at(12, 7).addItem(new GreatKnife(new Memento()));
+
 
         gravesitePlain.at(42, 4).addActor(new FurnaceGolem(player));
         stageFront.at(7,2).addActor(new DivineBeastDancingLion(player, gateToBeluratTowerNorth));
