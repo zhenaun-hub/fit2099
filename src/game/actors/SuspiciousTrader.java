@@ -8,10 +8,10 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.items.ItemCapability;
-import game.trades.DancingLionTrade;
-import game.trades.FurnaceGolemTrade;
-import game.trades.Trade;
-import game.trades.TradeAction;
+import game.items.trades.DancingLionTrade;
+import game.items.trades.FurnaceGolemTrade;
+import game.items.trades.Trade;
+import game.items.trades.TradeAction;
 
 import java.util.HashMap;
 import java.util.List;
