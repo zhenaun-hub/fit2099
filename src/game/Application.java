@@ -9,10 +9,7 @@ import edu.monash.fit2099.engine.positions.World;
 import game.actors.Player;
 import game.actors.SuspiciousTrader;
 import game.actors.enemies.*;
-import game.actors.summons.JellyfishItem;
-import game.actors.summons.JellyfishSpirit;
-import game.actors.summons.WolfItem;
-import game.actors.summons.WolfSpirit;
+import game.actors.summons.*;
 import game.items.FlaskOfHealing;
 import game.items.FlaskOfRejuvenation;
 import game.items.ShadowtreeFragment;
@@ -144,6 +141,10 @@ public class Application {
         Supplier<Actor> jellyfishSupplier = () -> new JellyfishSpirit(player);
         JellyfishItem jellyfishItem = new JellyfishItem(jellyfishSupplier);
         gravesitePlain.at(10, 8).addItem(jellyfishItem);
+
+        Supplier<Actor> blackKnifeTicheSupplier = () -> new BlackKnifeTicheSpirit(player);
+        BlackKnifeTicheItem blackKnifeTicheItem = new BlackKnifeTicheItem(blackKnifeTicheSupplier);
+        gravesitePlain.at(12, 9).addItem(blackKnifeTicheItem);
 
         // Number of graveyards to place
         int numberOfGraveyards = 5; // Adjust as needed
