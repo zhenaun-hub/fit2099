@@ -10,6 +10,8 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.FancyMessage;
+import game.actors.memento.PlayerMementoData;
+import game.actors.memento.MementoManager;
 import game.weapons.BareFist;
 
 
@@ -42,6 +44,7 @@ public class Player extends Actor implements Targetable {
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.CAN_WIELD_WEAPON);
         this.setIntrinsicWeapon(new BareFist());
+        MementoManager.registerMementoData(this, new PlayerMementoData());
     }
 
     /**

@@ -14,6 +14,7 @@ import game.positions.*;
 import game.weapons.GreatKnife;
 import game.weapons.ShortSword;
 import game.weapons.weaponarts.LifeSteal;
+import game.weapons.weaponarts.Memento;
 import game.weapons.weaponarts.QuickStep;
 
 import java.util.Arrays;
