@@ -14,10 +14,9 @@ import java.util.Random;
  * Created by:
  * @author Noah Rodriguez
  */
-public class DivineWind implements DivinePower {
+public class DivineWind extends DivinePower {
     private Random random = new Random();
     private final String NAME = "Divine Wind";
-    private final Display display = new Display();
 
     /**
      * Move target to a random location around the actor
@@ -44,8 +43,8 @@ public class DivineWind implements DivinePower {
             Location destination = selectedExit.getDestination();
             String direction = destination.toString();
             map.moveActor(target, destination);
-            display.println(powerDescription());
-            display.println(actor + " has been flown to " + direction );
+            DISPLAY.println(powerDescription());
+            DISPLAY.println(actor + " has been flown to " + direction );
         }
     }
 

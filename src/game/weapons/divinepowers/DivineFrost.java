@@ -15,9 +15,8 @@ import java.util.List;
  * Created by:
  * @author Noah Rodriguez
  */
-public class DivineFrost implements DivinePower{
+public class DivineFrost extends DivinePower{
     private final String NAME = "Divine Frost";
-    private final Display display = new Display();
 
     /**
      * If target is on a body of water, drop all
@@ -29,7 +28,7 @@ public class DivineFrost implements DivinePower{
      */
     @Override
     public void applyPower(Actor actor, Actor target, GameMap map) {
-        display.println(powerDescription());
+        DISPLAY.println(powerDescription());
         Location targetLocation = map.locationOf(target);
         if (isGroundWater(targetLocation)) {
             List<Item> targetInventory = new ArrayList<>(target.getItemInventory());
@@ -37,9 +36,9 @@ public class DivineFrost implements DivinePower{
                 item.getDropAction(actor).execute(target,map);
 
             }
-            display.println(target + " has slipped and dropped all their items!");
+            DISPLAY.println(target + " has slipped and dropped all their items!");
         } else {
-            display.println(target + " is not standing on water. " + NAME + " has no effect!");
+            DISPLAY.println(target + " is not standing on water. " + NAME + " has no effect!");
         }
     }
 
@@ -59,10 +58,6 @@ public class DivineFrost implements DivinePower{
     @Override
     public String getName() {
         return NAME;
-    }
-
-    private Boolean isGroundWater(Location location) {
-        return location.getGround().hasCapability(Surface.WATER);
     }
 
     /**

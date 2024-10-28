@@ -14,12 +14,11 @@ import java.util.Random;
  * Created by:
  * @author Noah Rodriguez
  */
-public class DivineLightning implements DivinePower{
+public class DivineLightning extends DivinePower{
     private final String NAME = "Divine Lightning";
     private final Random random = new Random();
     private final int BASE_DAMAGE = 50;
     private final int DAMAGE_MULTIPLIER = 2;
-    private final Display display = new Display();
 
     /**
      * Hurt any actor in the locations around the actor,
@@ -42,8 +41,8 @@ public class DivineLightning implements DivinePower{
                     damage *= DAMAGE_MULTIPLIER;
                 }
                 surroundingActor.hurt(damage);
-                display.println(powerDescription());
-                display.println(surroundingActor + "was hurt by " + getName() + " for " + damage + " damage!");
+                DISPLAY.println(powerDescription());
+                DISPLAY.println(surroundingActor + "was hurt by " + getName() + " for " + damage + " damage!");
             }
         }
     }
@@ -86,9 +85,5 @@ public class DivineLightning implements DivinePower{
                "The storm calms, but the tempest's fury remains latent, waiting to strike."
                ;
 
-    }
-
-    private Boolean isGroundWater(Location location) {
-        return location.getGround().hasCapability(Surface.WATER);
     }
 }
