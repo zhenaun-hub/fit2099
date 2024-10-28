@@ -21,18 +21,22 @@ import java.util.Random;
  *
  * Created by:
  * @author Adrian Kristanto
- * Modified by: James Lay
+ * Modified by: James Lay, Noah Rodriguez
  *
  */
 public class Puddle extends ConsumableGround {
     private final int MANA_AMOUNT = 5;
     private final double SPAWN_CHANCE = 0.1;
+
+
     /**
      * Constructor for the Puddle class.
      * Initialises the puddle with a specific name and display character.
+     * Add capability of surface water
      */
     public Puddle() {
         super("Puddle", '~');
+        this.addCapability(Surface.WATER);
     }
     /**
      * Consumes the puddle, increasing the actor's mana by a specified amount.

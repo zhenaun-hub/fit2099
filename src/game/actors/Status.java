@@ -17,4 +17,5 @@ public enum Status {
     CANNOT_ENTER_FLOOR,
     PLAYER_CAN_SUMMON,
     SUMMON_ACTIVE,
+    FRIENDLY
 }
