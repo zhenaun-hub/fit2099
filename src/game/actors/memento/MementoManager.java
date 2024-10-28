@@ -14,15 +14,15 @@ import java.util.Map;
  * @author James Lay
  */
 public class MementoManager {
-    private static final Map<Actor, MementoData> strategyMap = new HashMap<>();
+    private static final Map<Actor, MementoData> actorDataMap = new HashMap<>();
     /**
-     * Registers a MementoData strategy for the given actor.
+     * Registers a MementoData mementoData for the given actor.
      *
-     * @param actor the actor for which the strategy is being registered
-     * @param strategy the MementoData strategy to register
+     * @param actor the actor for which the mementoData is being registered
+     * @param mementoData the MementoData mementoData to register
      */
-    public static void registerMementoData(Actor actor, MementoData strategy) {
-        strategyMap.put(actor, strategy);
+    public static void registerMementoData(Actor actor, MementoData mementoData) {
+        actorDataMap.put(actor, mementoData);
     }
     /**
      * Retrieves the MementoData strategy for the given actor.
@@ -30,6 +30,6 @@ public class MementoManager {
      * @param actor the actor whose strategy is to be retrieved
      * @return the MementoData strategy, or null if no strategy is registered
      */    public static MementoData getMementoData(Actor actor) {
-        return strategyMap.get(actor);
+        return actorDataMap.get(actor);
     }
 }

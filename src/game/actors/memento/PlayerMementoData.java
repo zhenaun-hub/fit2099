@@ -18,6 +18,7 @@ import java.util.logging.Logger;
  * @author James Lay
  */
 public class PlayerMementoData implements MementoData {
+    // For debugging purposes
     private static final Logger logger = Logger.getLogger(PlayerMementoData.class.getName());
 
     /**
@@ -53,6 +54,7 @@ public class PlayerMementoData implements MementoData {
 
             if (savedHealth != null) {
                 int maxHealth = actor.getAttributeMaximum(BaseActorAttributes.HEALTH);
+                // Ensure restore is not > max
                 int restoredHealth = Math.min(maxHealth, savedHealth);
                 actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, restoredHealth);
             }
