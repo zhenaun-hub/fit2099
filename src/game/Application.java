@@ -122,7 +122,7 @@ public class Application {
         gravesitePlain.at(44,4).setGround(gateToBelurat);
         belurateTower.at(20,9).setGround(gateTowerGravesite);
         beluratSewers.at(0,5).setGround(gateSewersGravesite);
-        gravesitePlain.at(7,4).setGround(gateToStagefront);
+        belurateTower.at(21,0).setGround(gateToStagefront);
         
         world.addGameMap(gravesitePlain);
         world.addGameMap(belurateTower);
