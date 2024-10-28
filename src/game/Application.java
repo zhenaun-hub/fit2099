@@ -121,7 +121,7 @@ public class Application {
         world.addGameMap(beluratSewers);
         world.addGameMap(stageFront);
 
-        Player player = new Player("Tarnished", '@', 150,100,5);
+        Player player = new Player("Tarnished", '@', 15000,100,5);
 
         Supplier<Actor> spiritSupplier = () -> new Spirit(player);
         double towerSpawnChance = 0.20; // 20% chance
@@ -136,19 +136,19 @@ public class Application {
 
         Random random = new Random();
 
-        // For the tower map
-        for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(belurateTower.getXRange().max());
-            int y = random.nextInt(belurateTower.getYRange().max());
-            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
-        }
-
-        // For the sewer map
-        for (int i = 0; i < numberOfGraveyards; i++) {
-            int x = random.nextInt(beluratSewers.getXRange().max());
-            int y = random.nextInt(beluratSewers.getYRange().max());
-            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
-        }
+//        // For the tower map
+//        for (int i = 0; i < numberOfGraveyards; i++) {
+//            int x = random.nextInt(belurateTower.getXRange().max());
+//            int y = random.nextInt(belurateTower.getYRange().max());
+//            belurateTower.at(x, y).setGround(new Graveyard(towerSpawnChance, spiritSupplier));
+//        }
+//
+//        // For the sewer map
+//        for (int i = 0; i < numberOfGraveyards; i++) {
+//            int x = random.nextInt(beluratSewers.getXRange().max());
+//            int y = random.nextInt(beluratSewers.getYRange().max());
+//            beluratSewers.at(x, y).setGround(new Graveyard(sewerSpawnChance, manFlySupplier));
+//        }
 
 
         // BEHOLD, ELDEN THING!

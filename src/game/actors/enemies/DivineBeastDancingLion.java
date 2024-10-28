@@ -20,7 +20,7 @@ public class DivineBeastDancingLion extends Enemy {
     private final Gate gate;
     private final static String NAME = "Divine Beast Dancing Lion";
     private final static char DISPLAY_CHAR = 'S';
-    private final static int HIT_POINTS = 10000;
+    private final static int HIT_POINTS = 100;
 
     /**
      * Constructor sets the Name, Display char and hit points of the boss

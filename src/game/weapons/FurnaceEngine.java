@@ -15,9 +15,9 @@ public class FurnaceEngine extends WeaponItem {
      * Constructor for Furnace Engine.
      */
     public FurnaceEngine() {
-        super("Furnace Engine", 'E', 100, "stomps", 5);
+        super("Furnace Engine", 'E', 100, "stomps", 90);
         // Add explosion effect
-        addAttackEffect(new ExplosionEffect(50, 10, true));
+        addAttackEffect(new ExplosionEffect(50, 90, true));
     }
 
     /**
