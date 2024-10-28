@@ -24,6 +24,7 @@ public abstract class SpiritItem extends Item implements Summonable {
         return name;
     }
 
+    @Override
     public int getManaCost() {
         return MANA_COST;
     }
