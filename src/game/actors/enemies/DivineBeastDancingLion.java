@@ -14,6 +14,8 @@ import game.weapons.DivineBeastDancingLionBite;
  * This class extends enemy
  * Created by:
  * @author Noah Rodriguez
+ * Modified by:
+ * @author Zhen Aun Lim
  */
 public class DivineBeastDancingLion extends Enemy {
 

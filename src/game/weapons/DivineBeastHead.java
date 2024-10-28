@@ -10,6 +10,16 @@ import game.weapons.divinepowers.DivineWind;
 
 /**
  * Represents the Divine Beast Head weapon.
+ * <p>
+ * The Divine Beast Head is a powerful weapon obtained by trading the Remembrance of the Dancing Lion.
+ * It has the unique ability to apply divine power effects on its attacks, allowing the user to wield
+ * the abilities associated with the Divine Beast. This weapon can be used to attack enemies and apply
+ * a sequence of divine powers based on the power manager’s current state.
+ * </p>
+ *
+ * Created by:
+ * @ author Zhen Aun Lim
+ * @ version 1.0
  */
 public class DivineBeastHead extends WeaponItem {
     private final DivinePowerWeaponEffect divinePowerEffect;
@@ -17,6 +27,10 @@ public class DivineBeastHead extends WeaponItem {
 
     /**
      * Constructor for Divine Beast Head.
+     * <p>
+     * Initializes the weapon with its name, symbol, damage, and attack verb, and
+     * attaches a divine power effect to it.
+     * </p>
      */
     public DivineBeastHead() {
         super("Divine Beast Head", '$', 150, "bites", 30);

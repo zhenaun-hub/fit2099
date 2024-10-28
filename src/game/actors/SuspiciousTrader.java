@@ -17,6 +17,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Represents a Suspicious Trader character in the game, an NPC that cannot be attacked and allows trading
+ * of special items for powerful rewards.
+ * <p>
+ * The Suspicious Trader offers trades based on items that the player possesses, allowing them to trade special
+ * items like Remembrances for unique rewards.
+ * </p>
+ *
+ * <p>Current trades include:
+ * <ul>
+ *     <li>"Remembrance of the Dancing Lion" - grants Divine Beast Head</li>
+ *     <li>"Remembrance of the Furnace Golem" - grants Furnace Engine</li>
+ * </ul>
+ * </p>
+ *
+ * Created by:
+ * @author Zhen Aun Lim
+ * @version 1.0
+ */
 public class SuspiciousTrader extends Actor {
     /**
      * Map of item names to their corresponding trade actions.
@@ -81,7 +100,13 @@ public class SuspiciousTrader extends Actor {
     }
 
     /**
-     * The trader does nothing on its turn.
+     * Defines the behavior of the Suspicious Trader each turn. The trader does nothing.
+     *
+     * @param actions      The actions available to the trader (not used).
+     * @param lastAction   The last action performed by the trader (not used).
+     * @param map          The map where the trader is located.
+     * @param display      The display object used for the game (not used).
+     * @return A new {@link DoNothingAction}, as the trader does not perform actions on its turn.
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {

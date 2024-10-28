@@ -8,6 +8,14 @@ import game.actors.SuspiciousTrader;
 
 /**
  * Represents an action where an actor trades an item with the Suspicious Trader.
+ * <p>
+ * This action handles the trading process by removing the item from the actor's inventory
+ * and executing the trade logic specified by a {@link Trade} implementation.
+ * </p>
+ *
+ * Created by:
+ * @author Zhen Aun Lim
+ * @version 1.0
  */
 public class TradeAction extends Action {
     private SuspiciousTrader trader;
