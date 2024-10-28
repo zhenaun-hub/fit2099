@@ -1,4 +1,4 @@
-package game.actors.summons;
+package game.actors.summons.summonitems;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;

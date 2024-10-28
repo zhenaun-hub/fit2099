@@ -1,4 +1,4 @@
-package game.actors.summons;
+package game.actors.summons.summonitems;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -6,12 +6,12 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.items.PickUpAction;
 import game.actions.SummonAction;
 import game.actors.Ability;
-
+import game.actors.summons.Summonable;
 
 
 public abstract class SpiritItem extends Item implements Summonable {
     private final String name;
-    protected final int MANA_COST;
+    private final int MANA_COST;
 
     public SpiritItem(String name, char displayChar, int manaCost) {
         super(name, displayChar, true);

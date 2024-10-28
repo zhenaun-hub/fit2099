@@ -1,4 +1,4 @@
-package game.actors.summons;
+package game.actors.summons.summonitems;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 
 import java.util.function.Supplier;
 
@@ -32,6 +33,8 @@ public class WolfItem extends SpiritItem {
                     if (destination.canActorEnter(actor)) {
                         Actor spiritSummon = spawnSupplier.get();
                         map.addActor(spiritSummon, destination);
+                        actor.addCapability(Status.SUMMON_ACTIVE);
+
                         break;
                     }
                 }
